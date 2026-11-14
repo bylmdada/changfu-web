@@ -5,13 +5,15 @@
 ## ✨ 專案特色
 
 - **資料驅動 (Data-Driven)**：核心內容（如新聞、據點、服務項目）皆透過 `data/site-data.json` 管理，無需修改 HTML 即可更新內容。
-- **UI/UX Pro Max 設計**：
-  - **溫暖視覺**：採用柔和暖色系漸層與現代化排版。
-  - **玻璃擬態 (Glassmorphism)**：Header 與元件採用毛玻璃效果。
-  - **微互動**：卡片懸浮、按鈕回饋與滾動揭示動畫 (ScrollReveal)。
+- **蘭陽日出設計系統**：
+  - **配色**：暖紙色中性色階，logo 的琥珀色（`#EA9026`）是唯一的強調色；文字用較深的琥珀（`#8A4F00`）以符合對比。
+  - **字體**：大標題用 Noto Serif TC，介面用 Noto Sans TC，內文 18px，方便長輩與照顧者閱讀。
+  - **宜蘭縱線**：首頁的據點地圖依鄉鎮概略位置（示意用）繪製，與類型篩選、據點卡片連動。
+  - **服務時段狀態點**：依台北時間顯示目前是否在週一至週五 08:00–17:00 的服務時段（不含國定假日判斷）。
+  - **動態克制**：只有進場與捲動揭示，全部尊重 `prefers-reduced-motion`。
 - **無障礙友善 (Accessibility)**：
-  - 內建 **A11y 工具列**（字體放大、高對比模式）。
-  - 完整的 ARIA 標籤與鍵盤導航支援。
+  - **閱讀輔助**（放大字體、高對比模式）：桌機是左下角的浮動按鈕，手機放在選單裡，並會記住使用者的選擇。
+  - skip link、可見的焦點框、鍵盤可操作的選單與地圖、完整的 ARIA 標籤；文字對比皆達 WCAG AA。
 - **響應式設計 (RWD)**：完美支援手機、平板與桌上型電腦。
 
 ## 🚀 快速開始
@@ -55,9 +57,15 @@ changfu web/
 ├── jobs.html           # 招募徵才
 ├── contact.html        # 聯絡我們
 ├── css/
-│   └── style.css       # 全站樣式表 (包含 CSS Variables 設計系統)
+│   └── style.css       # 全站樣式表（:root 是設計代幣：色彩、字級、間距、動態）
 ├── js/
-│   └── main.js         # 主要邏輯 (資料載入、元件渲染、互動功能)
+│   ├── main.js         # 資料載入與元件渲染（模板在這裡）
+│   ├── ui.js           # 互動與動態（據點篩選與地圖、服務時段、進場）
+│   ├── api.js          # Google Sheets (CSV) 資料來源
+│   └── config.js       # 外部表單與遠端資料開關
+├── assets/
+│   ├── images/         # 網站圖片（WebP）；og-share.png 是社群分享圖
+│   └── icons/          # favicon / apple-touch-icon
 └── data/
     └── site-data.json  # 網站核心資料庫 (JSON 格式)
 ```
@@ -74,15 +82,23 @@ changfu web/
 ### 修改樣式 (CSS)
 編輯 `css/style.css`。
 
-- **全站配色/字體**：修改檔案頂部的 `:root` 變數區塊。
-- **無障礙設定**：搜尋 `Accessibility` 相關註解區塊。
+- **全站配色/字體/間距**：修改檔案頂部的 `:root` 變數區塊（間距都在 4px 網格上）。
+- **無障礙模式**：搜尋 `Display modes`（高對比）與 `text-large`（放大字體）。
+- 不要在 HTML 或 `main.js` 的模板裡寫 inline `style`，請在 CSS 裡加 class。
+
+### 更換或新增圖片
+- 圖片放在 `assets/images/`，格式用 WebP。原本的 PNG 原檔可留在旁邊備查，網站不會載入它們。
+- **服務據點照片需要兩個尺寸**：`名稱.webp`（約 960px 方圖）與 `名稱-sm.webp`（約 480px，列表縮圖）。`data/site-data.json` 只要填前者，縮圖由程式自動推導。
+- 轉檔範例：`ffmpeg -i 原圖.png -vf scale=960:960 -c:v libwebp -quality 80 名稱.webp`。
+- 圖片裡請不要放招牌、文字或標誌（會與網頁文字不一致），社群分享圖 `og-share.png`（1200×630）也一樣。
 
 ## 🛠 技術堆疊
 
 - **核心**：HTML5, CSS3, JavaScript (ES6+)
 - **資料交換**：JSON
 - **外部依賴**：
-  - Google Fonts (Noto Sans TC)
+  - Google Fonts (Noto Sans TC、Noto Serif TC)
+  - Phosphor Icons（unpkg，已釘版本 2.1.2）
   - (本專案無使用 jQuery 或其他大型框架，保持輕量化)
 
 ---

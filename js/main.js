@@ -18,7 +18,6 @@ document.addEventListener("DOMContentLoaded", async () => {
   initA11yWidget();
   initBackToTop();
   initMobileNav();
-  initLocationFilters();
 
   // 載入資料並渲染（loadSiteData 內部會呼叫 renderAll 渲染所有區塊，
   // 各 render 結尾自帶 initScrollReveal，故此處不再重複呼叫）
@@ -55,6 +54,7 @@ async function loadSiteData() {
     }
 
     renderAll();
+    document.dispatchEvent(new CustomEvent("sitedata"));
   } catch (error) {
     console.error("Error loading site data:", error);
     // Keep the published HTML when data is unavailable; never replace it with sample facts.
@@ -95,24 +95,22 @@ function initMobileNav() {
 
   if (!menuToggle || !navMobile) return;
 
-  menuToggle.addEventListener("click", () => {
-    navMobile.classList.toggle("active");
-    menuToggle.classList.toggle("active");
-    // Toggle aria-expanded
-    const expanded = menuToggle.classList.contains("active");
-    menuToggle.setAttribute("aria-expanded", expanded);
-    document.body.classList.toggle("nav-open");
-  });
+  const setOpen = (open) => {
+    navMobile.classList.toggle("active", open);
+    menuToggle.classList.toggle("active", open);
+    menuToggle.setAttribute("aria-expanded", String(open));
+    menuToggle.setAttribute("aria-label", open ? "關閉選單" : "開啟選單");
+    document.body.classList.toggle("nav-open", open);
+  };
 
-  // 點擊連結後關閉選單
-  const navLinks = navMobile.querySelectorAll(".nav-link");
-  navLinks.forEach((link) => {
-    link.addEventListener("click", () => {
-      navMobile.classList.remove("active");
-      menuToggle.classList.remove("active");
-      menuToggle.setAttribute("aria-expanded", "false");
-      document.body.classList.remove("nav-open");
-    });
+  menuToggle.addEventListener("click", () => setOpen(!navMobile.classList.contains("active")));
+  // 點擊連結後關閉選單；Esc 也可關閉
+  navMobile.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => setOpen(false)));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && navMobile.classList.contains("active")) {
+      setOpen(false);
+      menuToggle.focus();
+    }
   });
 }
 
@@ -123,6 +121,8 @@ function initMobileNav() {
 let revealObserver = null;
 function initScrollReveal() {
   if (!revealObserver) {
+    if (!("IntersectionObserver" in window)) return; // 舊瀏覽器：內容維持可見
+    document.documentElement.classList.add("reveal-ready");
     revealObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -148,47 +148,65 @@ function initScrollReveal() {
 // 無障礙工具列 (A11y Widget)
 // ============================================
 function initA11yWidget() {
-    // 檢查是否已存在，避免重複建立
-    if (document.querySelector('.a11y-widget')) return;
+  if (document.querySelector(".a11y-widget")) return;
 
-    const widget = document.createElement('div');
-    widget.className = 'a11y-widget';
-    widget.innerHTML = `
-        <button class="a11y-toggle-btn" id="a11yFonts" aria-label="放大字體" title="放大字體">
-            <span style="font-size: 1.2rem;">A+</span>
-        </button>
-        <button class="a11y-toggle-btn" id="a11yContrast" aria-label="高對比模式" title="高對比模式">
-            <span style="font-size: 1.2rem;">◐</span>
-        </button>
-    `;
-    document.body.appendChild(widget);
+  const root = document.documentElement;
+  const store = {
+    get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* 無痕模式等情況：不記住設定即可 */ } },
+  };
 
-    // 字體放大功能
-    const fontsBtn = document.getElementById('a11yFonts');
-    let isLargeFont = false;
-    fontsBtn.addEventListener('click', () => {
-        isLargeFont = !isLargeFont;
-        if (isLargeFont) {
-            document.documentElement.style.setProperty('--font-size-base', '1.25rem'); // 20px
-            fontsBtn.classList.add('active');
-            fontsBtn.innerHTML = '<span style="font-size: 1rem;">A-</span>';
-            fontsBtn.setAttribute('aria-label', '恢復字體大小');
-        } else {
-            document.documentElement.style.setProperty('--font-size-base', '1.125rem'); // 18px
-            fontsBtn.classList.remove('active');
-            fontsBtn.innerHTML = '<span style="font-size: 1.2rem;">A+</span>';
-            fontsBtn.setAttribute('aria-label', '放大字體');
-        }
-    });
+  // 同一組選項放兩個地方：桌機是浮動按鈕，手機放進選單（浮動按鈕在小螢幕會蓋住內容）
+  const options = `
+    <button class="a11y-opt" type="button" data-a11y="large" aria-pressed="false"><i class="ph ph-text-aa" aria-hidden="true"></i><span>放大字體</span></button>
+    <button class="a11y-opt" type="button" data-a11y="contrast" aria-pressed="false"><i class="ph ph-circle-half" aria-hidden="true"></i><span>高對比模式</span></button>`;
 
-    // 高對比模式
-    const contrastBtn = document.getElementById('a11yContrast');
-    contrastBtn.addEventListener('click', () => {
-        document.body.classList.toggle('high-contrast');
-        contrastBtn.classList.toggle('active');
-        const isActive = document.body.classList.contains('high-contrast');
-        contrastBtn.setAttribute('aria-label', isActive ? '關閉高對比' : '開啟高對比');
-    });
+  const widget = document.createElement("div");
+  widget.className = "a11y-widget";
+  widget.innerHTML = `
+    <div class="a11y-panel" id="a11yPanel" role="group" aria-label="閱讀輔助" hidden>${options}</div>
+    <button class="a11y-btn" id="a11yToggle" type="button" aria-expanded="false" aria-controls="a11yPanel" aria-label="閱讀輔助" title="閱讀輔助"><i class="ph ph-person-arms-spread" aria-hidden="true"></i></button>`;
+  document.body.appendChild(widget);
+
+  const mobileNav = document.getElementById("navMobile");
+  if (mobileNav) {
+    const inline = document.createElement("div");
+    inline.className = "a11y-inline";
+    inline.setAttribute("role", "group");
+    inline.setAttribute("aria-label", "閱讀輔助");
+    inline.innerHTML = options;
+    mobileNav.insertBefore(inline, mobileNav.querySelector(".btn"));
+  }
+
+  const panel = document.getElementById("a11yPanel");
+  const toggle = document.getElementById("a11yToggle");
+  let large = store.get("a11y-large") === "1";
+  let high = store.get("a11y-contrast") === "1";
+
+  const apply = () => {
+    root.classList.toggle("text-large", large);
+    document.body.classList.toggle("high-contrast", high);
+    document.querySelectorAll('[data-a11y="large"]').forEach((b) => b.setAttribute("aria-pressed", String(large)));
+    document.querySelectorAll('[data-a11y="contrast"]').forEach((b) => b.setAttribute("aria-pressed", String(high)));
+  };
+  const setOpen = (open) => {
+    panel.hidden = !open;
+    toggle.setAttribute("aria-expanded", String(open));
+  };
+  apply();
+
+  toggle.addEventListener("click", () => setOpen(panel.hidden));
+  document.addEventListener("click", (e) => {
+    const option = e.target.closest("[data-a11y]");
+    if (option) {
+      if (option.dataset.a11y === "large") { large = !large; store.set("a11y-large", large ? "1" : "0"); }
+      else { high = !high; store.set("a11y-contrast", high ? "1" : "0"); }
+      apply();
+    } else if (!panel.hidden && !widget.contains(e.target)) {
+      setOpen(false); // 點面板外面收起
+    }
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) { setOpen(false); toggle.focus(); } });
 }
 
 // ============================================
@@ -199,7 +217,8 @@ function initBackToTop() {
 
     const btn = document.createElement('button');
     btn.className = 'back-to-top';
-    btn.innerHTML = '↑';
+    btn.type = 'button';
+    btn.innerHTML = '<i class="ph ph-arrow-up" aria-hidden="true"></i>';
     btn.setAttribute('aria-label', '回到頂部');
     document.body.appendChild(btn);
 
@@ -222,6 +241,58 @@ function initBackToTop() {
 }
 
 // ============================================
+// 共用小工具
+// ============================================
+const LOCATION_TYPE_ICON = { "長照機構": "ph-house", "樂智據點": "ph-brain", "輔具中心": "ph-wheelchair" };
+
+// 電話 → tel: 連結（+886 3 958 1020 → tel:+88639581020）
+function phoneHref(phone) {
+  return "tel:" + String(phone || "").replace(/[^\d+]/g, "");
+}
+
+// 地址 → Google 地圖搜尋連結
+function mapsHref(address) {
+  return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(address || "");
+}
+
+// 據點縮圖：locations/x.webp → locations/x-sm.webp（其他圖片原樣使用）
+function thumbSrc(src) {
+  return /\/locations\/[^/]+\.webp$/.test(src) ? src.replace(/\.webp$/, "-sm.webp") : src;
+}
+
+// CMS 的 coverImage 可能填 emoji 而不是圖片路徑；沒有路徑就不當圖片處理
+function isImagePath(value) {
+  return typeof value === "string" && /[\/.]/.test(value);
+}
+
+// 單一據點卡片（首頁、聯絡頁、核心業務頁共用同一個模板）
+function locationCardHTML(location) {
+  const icon = LOCATION_TYPE_ICON[location.locationType] || "ph-map-pin";
+  const image = location.images && location.images.length > 0 ? location.images[0] : "";
+  const thumb = image
+    ? `<img class="location-thumb" src="${thumbSrc(image)}" alt="${location.name}" width="480" height="480" loading="lazy">`
+    : `<div class="location-thumb location-thumb--empty"><i class="ph ${icon}" aria-hidden="true"></i></div>`;
+  const site = location.externalLink
+    ? `<a class="loc-action" href="${location.externalLink}" target="_blank" rel="noopener"><i class="ph ph-arrow-up-right" aria-hidden="true"></i>官方網站</a>`
+    : "";
+  return `
+    <article class="location-card reveal" data-id="${location.id}" data-type="${location.locationType}" data-town="${location.township}">
+      ${thumb}
+      <div class="location-body">
+        <p class="location-type"><i class="ph ${icon}" aria-hidden="true"></i>${location.locationType}</p>
+        <h3 class="location-title">${location.name}</h3>
+        <p class="location-address"><span class="loc-town">${location.township}</span><span class="loc-addr">${location.address}</span></p>
+        ${location.serviceHours ? `<p class="location-hours"><i class="ph ph-clock" aria-hidden="true"></i>${location.serviceHours}</p>` : ""}
+        <div class="location-actions">
+          <a class="loc-action" href="${phoneHref(location.phone)}"><i class="ph ph-phone" aria-hidden="true"></i>${location.phone}</a>
+          <a class="loc-action" href="${mapsHref(location.address)}" target="_blank" rel="noopener"><i class="ph ph-map-trifold" aria-hidden="true"></i>地圖</a>
+          ${site}
+        </div>
+      </div>
+    </article>`;
+}
+
+// ============================================
 // 渲染服務項目
 // ============================================
 function renderServices() {
@@ -231,28 +302,26 @@ function renderServices() {
   const services = siteData.serviceTypes || [];
 
   grid.innerHTML = services
-    .map(
-      (service) => `
-    <div class="service-card reveal">
-      <div class="service-icon"><i class="ph ${service.icon}"></i></div>
-      <h3 class="service-title">${service.name}</h3>
-      <p class="service-description">${service.shortDescription}</p>
-      <div class="service-features">
-        ${(service.serviceItems || [])
-          .slice(0, 4)
-          .map(
-            (item) => `
-          <span class="feature-tag">${item}</span>
-        `,
-          )
-          .join("")}
+    .map((service, index) => {
+      const anchor = ({ "dementia-center": "dementia", "assistive-devices": "assistive" })[service.id] || service.id;
+      const media = service.image ? `<img src="${service.image}" alt="" width="960" height="960" loading="lazy">` : "";
+      return `
+    <article class="service-card reveal">
+      <div class="service-media">
+        ${media}
+        <span class="service-icon"><i class="ph ${service.icon}" aria-hidden="true"></i></span>
       </div>
-      <a href="services.html#${({'dementia-center': 'dementia', 'assistive-devices': 'assistive'})[service.id] || service.id}" class="card-link" aria-label="瞭解更多關於${service.name}">
-        瞭解更多 →
-      </a>
-    </div>
-  `,
-    )
+      <div class="service-body">
+        <p class="service-no">${String(index + 1).padStart(2, "0")}</p>
+        <h3 class="service-title">${service.name}</h3>
+        <p class="service-description">${service.shortDescription}</p>
+        <ul class="service-features">
+          ${(service.serviceItems || []).slice(0, 4).map((item) => `<li>${item}</li>`).join("")}
+        </ul>
+        <a href="services.html#${anchor}" class="card-link" aria-label="瞭解更多關於${service.name}">瞭解更多<i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+      </div>
+    </article>`;
+    })
     .join("");
 
   // 重新初始化滾動揭示
@@ -262,61 +331,14 @@ function renderServices() {
 // ============================================
 // 渲染服務據點
 // ============================================
-function renderLocations(filter = "all") {
+function renderLocations() {
   const grid = document.getElementById("locationsGrid");
   if (!grid || !siteData) return;
 
-  let locations = siteData.serviceLocations || [];
+  // 全部據點一次渲染；依類型／鄉鎮的篩選由 ui.js 以 hidden 屬性處理，靜態 HTML 因此永遠完整
+  const locations = (siteData.serviceLocations || []).slice(0, 8);
+  grid.innerHTML = locations.map(locationCardHTML).join("");
 
-  // 篩選
-  if (filter !== "all") {
-    locations = locations.filter((loc) => loc.locationType === filter);
-  }
-
-  // 只顯示前 8 個
-  locations = locations.slice(0, 8);
-
-  grid.innerHTML = locations
-    .map((location) => {
-      // 根據類型設定樣式
-      let typeClass = "";
-      let icon = "ph-house";
-
-      if (location.locationType === "樂智據點") {
-        typeClass = "dementia";
-        icon = "ph-brain";
-      } else if (location.locationType === "輔具中心") {
-        typeClass = "assistive";
-        icon = "ph-wheelchair";
-      }
-
-      const imageInner = location.images && location.images.length > 0
-        ? `<img src="${location.images[0]}" alt="${location.name}" loading="lazy">`
-        : `<div class="location-image-fallback"><i class="ph ${icon}"></i></div>`;
-
-      return `
-      <div class="location-card reveal ${typeClass}">
-        <div class="location-image">
-          ${imageInner}
-          <div class="location-tag">${location.locationType}</div>
-        </div>
-        <div class="location-content">
-          <div class="location-icon"><i class="ph ${icon}"></i></div>
-          <h3 class="location-title">${location.name}</h3>
-          <div class="location-info">
-            <p><span>📍</span> ${location.township} | ${location.address}</p>
-            <p><span>📞</span> ${location.phone}</p>
-          </div>
-          ${location.externalLink 
-            ? `<a href="${location.externalLink}" target="_blank" class="location-link">前往網站 →</a>`
-            : `<a href="contact.html" class="location-link">聯絡我們 →</a>`
-          }
-        </div>
-      </div>
-    `;
-    })
-    .join("");
-    
   // 重新初始化滾動揭示
   initScrollReveal();
 }
@@ -325,35 +347,24 @@ function renderLocations(filter = "all") {
 
 
 // ============================================
-// 據點篩選功能
+// 渲染最新消息
 // ============================================
-function initLocationFilters() {
-  const filterBtns = document.querySelectorAll(".filter-btn");
+// 消息類別 → 圖示
+function newsCategoryIcon(category) {
+  return { "公告": "ph-megaphone", "活動": "ph-calendar-star", "課程": "ph-chalkboard-teacher", "徵才": "ph-briefcase" }[category] || "ph-newspaper";
+}
 
-  filterBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      // 更新按鈕狀態
-      filterBtns.forEach((b) => {
-        b.classList.remove("active");
-        b.classList.remove("btn-primary");
-        b.classList.add("btn-outline");
-        b.setAttribute("aria-pressed", "false");
-      });
-      btn.classList.add("active");
-      btn.classList.remove("btn-outline");
-      btn.classList.add("btn-primary");
-      btn.setAttribute("aria-pressed", "true");
-
-      // 篩選據點
-      const filter = btn.dataset.filter;
-      renderLocations(filter);
+// 點擊「閱讀更多」或封面：開啟詳情視窗（改用 data 屬性，不再用 inline onclick）
+function bindNewsLinks(root) {
+  root.querySelectorAll("[data-news-id]").forEach((el) => {
+    el.addEventListener("click", (e) => {
+      e.preventDefault();
+      openNewsDetail(el.dataset.newsId);
     });
   });
 }
 
-// ============================================
-// 渲染最新消息
-// ============================================
+
 function renderNews() {
   const grid = document.getElementById("newsGrid");
   if (!grid || !siteData) return;
@@ -361,49 +372,32 @@ function renderNews() {
   const news = (siteData.news || []).slice(0, 3);
 
   if (news.length === 0) {
-    grid.innerHTML = `
-      <div class="news-card reveal" style="grid-column: 1 / -1; text-align: center;">
-        <p class="text-muted">目前沒有最新消息</p>
-      </div>
-    `;
+    grid.innerHTML = `<p class="empty-note">目前沒有最新消息</p>`;
     return;
   }
 
   grid.innerHTML = news
-    .map(
-      (item) => {
-        let imageHtml = '';
-        if (item.coverImage) {
-          imageHtml = `<div class="news-image-wrapper" style="height: 200px; overflow: hidden; margin: -1.5rem -1.5rem 1.5rem -1.5rem; border-radius: var(--radius-lg) var(--radius-lg) 0 0;"><img src="${item.coverImage}" alt="${item.title}" style="width: 100%; height: 100%; object-fit: cover;"></div>`;
-        }
-        
-        // Category Icon Mapping
-        let categoryIcon = 'ph-article';
-        if (item.category === '公告') categoryIcon = 'ph-megaphone';
-        else if (item.category === '活動') categoryIcon = 'ph-calendar-star';
-        else if (item.category === '課程') categoryIcon = 'ph-chalkboard-teacher';
-        else if (item.category === '徵才') categoryIcon = 'ph-briefcase';
-        
-        return `
-    <div class="news-card reveal">
-      ${imageHtml}
-      <div class="news-meta" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--spacing-sm);">
-        <span class="news-category" style="display: inline-flex; align-items: center; gap: 4px; font-size: 0.85rem; color: var(--color-primary); font-weight: 500; background: var(--color-gray-100); padding: 4px 12px; border-radius: 999px;">
-          <i class="ph ${categoryIcon}"></i> ${item.category}
-        </span>
-        <span class="news-date" style="font-size: 0.85rem; color: var(--color-gray-500);">${formatDate(item.publishDate)}</span>
+    .map((item) => {
+      const cover = isImagePath(item.coverImage)
+        ? `<a class="news-cover" href="news.html#${item.id}" data-news-id="${item.id}" tabindex="-1" aria-hidden="true"><img src="${item.coverImage}" alt="" width="960" height="960" loading="lazy"></a>`
+        : "";
+      return `
+    <article class="news-card reveal${cover ? "" : " news-card--text"}">
+      ${cover}
+      <div class="news-body">
+        <div class="news-meta">
+          <span class="news-category"><i class="ph ${newsCategoryIcon(item.category)}" aria-hidden="true"></i>${item.category}</span>
+          <time datetime="${item.publishDate}">${formatDate(item.publishDate)}</time>
+        </div>
+        <h3 class="news-title">${item.title}</h3>
+        <p class="news-summary">${item.summary}</p>
+        <a href="news.html#${item.id}" class="card-link" data-news-id="${item.id}" aria-label="閱讀更多關於${item.title}">閱讀更多<i class="ph ph-arrow-right" aria-hidden="true"></i></a>
       </div>
-      <h3 class="news-title" style="margin-top: var(--spacing-xs);">${item.title}</h3>
-      <p class="news-summary">${item.summary}</p>
-      <a href="news.html#${item.id}" class="card-link" aria-label="閱讀更多關於${item.title}" onclick="openNewsDetail('${item.id}'); return false;">
-        閱讀更多 →
-      </a>
-    </div>
-  `;
-      },
-    )
+    </article>`;
+    })
     .join("");
 
+  bindNewsLinks(grid);
   // 重新初始化滾動揭示
   initScrollReveal();
 }
@@ -448,7 +442,7 @@ function initContactForm() {
 
     // 載入狀態
     const originalText = submitText ? submitText.textContent : "";
-    if (submitText) submitText.textContent = "送出中...";
+    if (submitText) submitText.textContent = "送出中…";
     if (submitBtn) submitBtn.disabled = true;
 
     try {
@@ -510,34 +504,28 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
 // ============================================
 function renderServicesPage() {
   if (!siteData) return;
-  
+
   try {
+    const empty = (text) => `<p class="empty-note">${text}</p>`;
+
     // Elder Care Locations
     const elderCareGrid = document.getElementById('elderCareLocations');
     if (elderCareGrid) {
       if (!siteData.serviceLocations) {
-        elderCareGrid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: var(--color-gray-500);">資料載入中…</p>';
+        elderCareGrid.innerHTML = empty('資料載入中…');
       } else {
         const locations = siteData.serviceLocations.filter(loc => loc.locationType === '長照機構' || loc.serviceTypeId === 'elder-care');
-        if (locations.length > 0) {
-          elderCareGrid.innerHTML = locations.map(loc => createLocationCard(loc)).join('');
-        } else {
-          elderCareGrid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: var(--color-gray-500);">查無長照機構資料</p>';
-        }
+        elderCareGrid.innerHTML = locations.length > 0 ? locations.map(loc => createLocationCard(loc)).join('') : empty('查無長照機構資料');
       }
     }
-    
+
     // Dementia Locations
     const dementiaGrid = document.getElementById('dementiaLocations');
     if (dementiaGrid) {
       const locations = (siteData.serviceLocations || []).filter(loc => loc.locationType === '樂智據點' || loc.serviceTypeId === 'dementia-center');
-      if (locations.length > 0) {
-        dementiaGrid.innerHTML = locations.map(loc => createLocationCard(loc, 'dementia')).join('');
-      } else {
-        dementiaGrid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: var(--color-gray-500);">查無樂智據點資料</p>';
-      }
+      dementiaGrid.innerHTML = locations.length > 0 ? locations.map(loc => createLocationCard(loc)).join('') : empty('查無樂智據點資料');
     }
-    
+
     // Re-init scroll reveal for new cards
     if (elderCareGrid || dementiaGrid) {
       initScrollReveal();
@@ -547,41 +535,8 @@ function renderServicesPage() {
   }
 }
 
-function createLocationCard(location, type = '') {
-  let typeClass = type === 'dementia' ? 'dementia' : '';
-  let imageHtml = '';
-  
-  let iconClass = location.icon || (type === 'dementia' ? 'ph-brain' : 'ph-house');
-  
-  if (location.images && location.images.length > 0) {
-    imageHtml = `<div class="location-image-wrapper" style="height: 200px; overflow: hidden;"><img src="${location.images[0]}" alt="${location.name}" style="width: 100%; height: 100%; object-fit: cover;"></div>`;
-  } else {
-    imageHtml = `<div style="width: 100%; height: 200px; background: var(--color-gray-100); display: flex; align-items: center; justify-content: center; font-size: 3rem;"><i class="ph ${iconClass}"></i></div>`;
-  }
-  
-  return `
-    <div class="location-card reveal" style="overflow: hidden; background: #fff; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);">
-      ${imageHtml}
-      <div class="location-body" style="padding: 1.5rem;">
-        <span class="location-type ${typeClass}" style="display: inline-block; padding: 0.25rem 0.75rem; background: var(--color-primary-bg); color: var(--color-primary); border-radius: var(--radius-full); font-size: 0.875rem; margin-bottom: 0.5rem;">${location.locationType}</span>
-        <h3 class="location-title" style="margin-bottom: 1rem;">${location.name}</h3>
-        <div class="location-info" style="display: flex; flex-direction: column; gap: 0.5rem;">
-          <div class="location-info-item" style="display: flex; align-items: center; gap: 0.5rem;">
-            <span class="location-info-icon"><i class="ph ph-map-pin"></i></span>
-            <span>${location.address}</span>
-          </div>
-          <div class="location-info-item" style="display: flex; align-items: center; gap: 0.5rem;">
-            <span class="location-info-icon"><i class="ph ph-phone"></i></span>
-            <span>${location.phone}</span>
-          </div>
-          <div class="location-info-item" style="display: flex; align-items: center; gap: 0.5rem;">
-            <span class="location-info-icon"><i class="ph ph-clock"></i></span>
-            <span>${location.serviceHours}</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  `;
+function createLocationCard(location) {
+  return locationCardHTML(location);
 }
 
 // ============================================
@@ -590,79 +545,66 @@ function createLocationCard(location, type = '') {
 function renderJobs() {
   const grid = document.getElementById('jobsGrid');
   if (!grid || !siteData) return;
-  
+
   const jobs = siteData.jobs || [];
 
   if (jobs.length === 0) {
     grid.innerHTML = `
-      <div style="text-align: center; padding: var(--spacing-3xl); color: var(--color-gray-500);">
-        <p style="font-size: 4rem; line-height: 1;"><i class="ph ph-briefcase"></i></p>
-        <p>目前暫無招募職缺</p>
-        <p style="font-size: var(--font-size-sm);">歡迎投遞履歷加入人才庫</p>
+      <div class="empty-state">
+        <i class="ph ph-briefcase" aria-hidden="true"></i>
+        <p class="empty-title">目前暫無招募職缺</p>
+        <p>歡迎投遞履歷加入人才庫</p>
       </div>
     `;
     return;
   }
-  
+
+  // 應徵表單：有設定外部連結就開新分頁，否則回到站內聯絡頁
+  const forms = (window.CONFIG && window.CONFIG.forms) || {};
+  const list = (value) => Array.isArray(value) ? value : (value || '').split('\n').filter(i => i.trim());
+
   grid.innerHTML = jobs.map(job => {
-    // Parse lists (handle both array from JSON and string from CSV)
-    const requirements = Array.isArray(job.requirements) 
-      ? job.requirements 
-      : (job.requirements || '').split('\n').filter(i => i.trim());
-      
-    const duties = Array.isArray(job.duties) 
-      ? job.duties 
-      : (job.duties || '').split('\n').filter(i => i.trim());
-      
-    const benefits = Array.isArray(job.benefits) 
-      ? job.benefits 
-      : (job.benefits || '').split('\n').filter(i => i.trim());
+    const requirements = list(job.requirements); // JSON 是陣列，CSV 是以換行分隔的字串
+    const duties = list(job.duties);
+    const benefits = list(job.benefits);
+    const applyHref = forms.jobApply || `contact.html?subject=job&job=${job.id}`;
+    const applyTarget = forms.jobApply ? ' target="_blank" rel="noopener"' : '';
 
     return `
     <article class="job-card reveal">
-      <div class="job-header">
-        <div class="job-title-group">
+      <header class="job-head">
+        <div>
           <h3 class="job-title">${job.title}</h3>
-          <div class="job-meta">
-            <span><i class="ph ph-map-pin"></i> ${job.location}</span>
-            <span><i class="ph ph-briefcase"></i> ${job.type}</span>
-            <span><i class="ph ph-calendar-blank"></i> ${formatDate(job.postedDate)} 刊登</span>
-          </div>
+          <ul class="job-meta">
+            <li><i class="ph ph-map-pin" aria-hidden="true"></i>${job.location}</li>
+            <li><i class="ph ph-briefcase" aria-hidden="true"></i>${job.type}</li>
+            <li><i class="ph ph-calendar-blank" aria-hidden="true"></i>${formatDate(job.postedDate)} 刊登</li>
+          </ul>
         </div>
-        <span class="job-status ${job.status}">${job.statusText || '招募中'}</span>
-      </div>
+        <span class="status-pill" data-status="${job.status}">${job.statusText || '招募中'}</span>
+      </header>
       <div class="job-body">
-        <div class="job-section">
-          <div class="job-section-title"><i class="ph ph-currency-dollar"></i> 薪資待遇</div>
+        <section class="job-section">
+          <h4 class="job-section-title"><i class="ph ph-currency-dollar" aria-hidden="true"></i>薪資待遇</h4>
           <div class="job-section-content">${job.salary}</div>
-        </div>
-        <div class="job-section">
-          <div class="job-section-title"><i class="ph ph-clipboard-text"></i> 工作職責</div>
-          <div class="job-section-content">
-            <ul>
-              ${duties.map(duty => `<li>${duty}</li>`).join('')}
-            </ul>
-          </div>
-        </div>
-        <div class="job-section">
-          <div class="job-section-title"><i class="ph ph-check-circle"></i> 應徵條件</div>
-          <div class="job-section-content">
-            <ul>
-              ${requirements.map(req => `<li>${req}</li>`).join('')}
-            </ul>
-          </div>
-        </div>
-        <div class="job-tags">
-          ${benefits.map(b => `<span class="job-tag">${b}</span>`).join('')}
-        </div>
+        </section>
+        <section class="job-section">
+          <h4 class="job-section-title"><i class="ph ph-clipboard-text" aria-hidden="true"></i>工作職責</h4>
+          <ul class="job-section-content">${duties.map(duty => `<li>${duty}</li>`).join('')}</ul>
+        </section>
+        <section class="job-section">
+          <h4 class="job-section-title"><i class="ph ph-check-circle" aria-hidden="true"></i>應徵條件</h4>
+          <ul class="job-section-content">${requirements.map(req => `<li>${req}</li>`).join('')}</ul>
+        </section>
+        <ul class="tag-list">${benefits.map(b => `<li>${b}</li>`).join('')}</ul>
       </div>
-      <div class="job-footer">
-         <a href="#" class="btn btn-primary" onclick="window.open(window.CONFIG.forms.jobApply || 'contact.html?subject=job&job=${job.id}', '_blank'); return false;">立即應徵</a>
-        <a href="contact.html?subject=job&job=${job.id}" class="btn" style="background: var(--color-gray-100); color: var(--color-gray-700);">詢問詳情</a>
-      </div>
+      <footer class="job-foot">
+        <a href="${applyHref}"${applyTarget} class="btn btn-primary">立即應徵</a>
+        <a href="contact.html?subject=job&job=${job.id}" class="btn btn-secondary">詢問詳情</a>
+      </footer>
     </article>
   `}).join('');
-  
+
   initScrollReveal();
 }
 
@@ -672,62 +614,49 @@ function renderJobs() {
 function renderCourses() {
   const grid = document.getElementById('coursesGrid');
   if (!grid || !siteData) return;
-  
+
   const courses = siteData.courses || [];
-  
+
   if (courses.length === 0) {
     grid.innerHTML = `
-      <div class="no-courses">
-        <p style="font-size: var(--font-size-xl);">📚</p>
-        <p>目前尚無招生中課程</p>
-        <p style="font-size: var(--font-size-sm);">請稍後再來查看，或訂閱我們的消息通知</p>
+      <div class="empty-state">
+        <i class="ph ph-chalkboard-teacher" aria-hidden="true"></i>
+        <p class="empty-title">目前尚無招生中課程</p>
+        <p>請稍後再來查看，或直接來電詢問</p>
       </div>
     `;
     return;
   }
-  
-  grid.innerHTML = courses.map(course => `
+
+  const forms = (window.CONFIG && window.CONFIG.forms) || {};
+
+  grid.innerHTML = courses.map(course => {
+    const registerHref = forms.courseRegister || `contact.html?subject=course&course=${course.id}`;
+    const registerTarget = forms.courseRegister ? ' target="_blank" rel="noopener"' : '';
+    return `
     <article class="course-card reveal">
-      <div class="course-header">
-        <span class="course-status ${course.status}">${course.statusText || '報名中'}</span>
+      <header class="course-head">
+        <span class="status-pill" data-status="${course.status}">${course.statusText || '報名中'}</span>
+        <p class="course-category">${course.category}</p>
         <h3 class="course-title">${course.title}</h3>
-        <div class="course-category">${course.category}</div>
-      </div>
-      <div class="course-body">
-        <div class="course-info">
-          <div class="course-info-item">
-            <span class="course-info-label">課程期間</span>
-            <span class="course-info-value">${formatDate(course.startDate)} ~ ${formatDate(course.endDate)}</span>
-          </div>
-          <div class="course-info-item">
-            <span class="course-info-label">課程時數</span>
-            <span class="course-info-value">${course.hours} 小時</span>
-          </div>
-          <div class="course-info-item">
-            <span class="course-info-label">上課地點</span>
-            <span class="course-info-value">${course.location}</span>
-          </div>
-          <div class="course-info-item">
-            <span class="course-info-label">課程費用</span>
-            <span class="course-info-value">${course.fee}</span>
-          </div>
-          <div class="course-info-item">
-            <span class="course-info-label">招生名額</span>
-            <span class="course-info-value">${course.quota} 名</span>
-          </div>
-        </div>
-        <p class="course-description">${course.description}</p>
-        <div class="course-footer">
-          ${course.status === 'open' 
-            ? `<a href="#" onclick="window.open(window.CONFIG.forms.courseRegister || 'contact.html?subject=course&course=${course.id}', '_blank'); return false;" class="btn btn-primary">立即報名</a>` 
-            : `<button class="btn" disabled style="background: var(--color-gray-200); color: var(--color-gray-500);">尚未開放報名</button>`
-          }
-          <button class="btn" style="background: var(--color-gray-100); color: var(--color-gray-700);">查看詳情</button>
-        </div>
-      </div>
+      </header>
+      <dl class="course-info">
+        <div><dt>課程期間</dt><dd>${formatDate(course.startDate)} ~ ${formatDate(course.endDate)}</dd></div>
+        <div><dt>課程時數</dt><dd>${course.hours} 小時</dd></div>
+        <div><dt>上課地點</dt><dd>${course.location}</dd></div>
+        <div><dt>課程費用</dt><dd>${course.fee}</dd></div>
+        <div><dt>招生名額</dt><dd>${course.quota} 名</dd></div>
+      </dl>
+      <p class="course-description">${course.description}</p>
+      <footer class="course-foot">
+        ${course.status === 'open'
+          ? `<a href="${registerHref}"${registerTarget} class="btn btn-primary">立即報名</a>`
+          : `<button class="btn btn-primary" type="button" disabled>尚未開放報名</button>`}
+        <a href="contact.html?subject=course&course=${course.id}" class="btn btn-secondary">詢問詳情</a>
+      </footer>
     </article>
-  `).join('');
-  
+  `}).join('');
+
   initScrollReveal();
 }
 
@@ -737,50 +666,45 @@ function renderCourses() {
 function renderNewsPage(filter = 'all') {
   const newsList = document.getElementById('newsList');
   if (!newsList || !siteData) return;
-  
+
   const newsData = siteData.news || [];
-  
-  const filteredNews = filter === 'all' 
-    ? newsData 
+
+  const filteredNews = filter === 'all'
+    ? newsData
     : newsData.filter(n => n.category === filter);
-  
+
   if (filteredNews.length === 0) {
     newsList.innerHTML = `
-      <div style="text-align: center; padding: 4rem; color: var(--color-gray-500); grid-column: 1 / -1;">
-        <p style="font-size: 3rem; margin-bottom: 1rem;">📭</p>
-        <p>目前此分類尚無消息</p>
+      <div class="empty-state">
+        <i class="ph ph-newspaper" aria-hidden="true"></i>
+        <p class="empty-title">目前此分類尚無消息</p>
       </div>
     `;
     return;
   }
-  
+
   newsList.innerHTML = filteredNews.map(news => {
-    let imageHtml = `<div class="news-item-image">${news.image || '📰'}</div>`;
-    if (news.coverImage) {
-      imageHtml = `<div class="news-item-image" style="background-image: url('${news.coverImage}'); background-size: cover; background-position: center;"></div>`;
-    }
+    const cover = isImagePath(news.coverImage)
+      ? `<a class="news-item-cover" href="news.html#${news.id}" data-news-id="${news.id}" tabindex="-1" aria-hidden="true"><img src="${news.coverImage}" alt="" width="960" height="960" loading="lazy"></a>`
+      : `<span class="news-item-cover news-item-cover--empty" aria-hidden="true"><i class="ph ${newsCategoryIcon(news.category)}"></i></span>`;
 
     return `
     <article class="news-item reveal">
-      ${imageHtml}
+      ${cover}
       <div class="news-item-body">
-        <div class="news-item-meta">
-          <span>${formatDate(news.publishDate || news.date)}</span>
-          <span style="background: var(--color-primary-bg); color: var(--color-primary); padding: 2px 8px; border-radius: var(--radius-sm);">${news.category}</span>
+        <div class="news-meta">
+          <span class="news-category"><i class="ph ${newsCategoryIcon(news.category)}" aria-hidden="true"></i>${news.category}</span>
+          <time datetime="${news.publishDate || news.date}">${formatDate(news.publishDate || news.date)}</time>
         </div>
-        <h3 class="news-item-title">${news.title}</h3>
-        <p class="news-item-excerpt">${news.summary || news.excerpt}</p>
-        <a href="news.html#${news.id}" class="news-item-link" onclick="openNewsDetail('${news.id}'); return false;">閱讀更多 →</a>
+        <h3 class="news-title">${news.title}</h3>
+        <p class="news-summary">${news.summary || news.excerpt || ''}</p>
+        <a href="news.html#${news.id}" class="card-link" data-news-id="${news.id}" aria-label="閱讀更多關於${news.title}">閱讀更多<i class="ph ph-arrow-right" aria-hidden="true"></i></a>
       </div>
     </article>
   `}).join('');
-  
-  // Re-init scroll reveal
-  if (window.SiteApp && window.SiteApp.initScrollReveal) {
-    window.SiteApp.initScrollReveal();
-  } else if (typeof initScrollReveal === 'function') {
-    initScrollReveal();
-  }
+
+  bindNewsLinks(newsList);
+  initScrollReveal();
 }
 
 // ============================================
@@ -800,7 +724,7 @@ function ensureNewsModal() {
   modal.innerHTML = `
     <div class="news-modal-overlay" data-close></div>
     <div class="news-modal-dialog" role="document">
-      <button class="news-modal-close" type="button" aria-label="關閉視窗" data-close>&times;</button>
+      <button class="news-modal-close" type="button" aria-label="關閉視窗" data-close><i class="ph ph-x" aria-hidden="true"></i></button>
       <div class="news-modal-body"></div>
     </div>`;
   document.body.appendChild(modal);
@@ -823,7 +747,7 @@ function openNewsDetail(id) {
   if (!item) return; // 找不到就不開（例如 hash 不是消息 id）
 
   const modal = ensureNewsModal();
-  const cover = item.coverImage
+  const cover = isImagePath(item.coverImage)
     ? `<img class="news-modal-cover" src="${item.coverImage}" alt="${item.title}">`
     : "";
   modal.querySelector(".news-modal-body").innerHTML = `

@@ -3,6 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#F7F4EE">
+  <script>document.documentElement.classList.add("js");setTimeout(function(){document.documentElement.classList.add("is-ready")},1800)</script>
     <meta
       name="description"
       content="長福會提供宜蘭日間照顧、失智社區服務據點與輔具資源服務。查詢冬山、蘇澳日照及各樂智據點、服務內容與聯絡方式，諮詢專線 03-958-1020。"
@@ -23,7 +25,7 @@
     />
     <meta
       property="og:image"
-      content="https://www.changfu.me/assets/images/hero.png"
+      content="https://www.changfu.me/assets/images/og-share.png"
     />
     <meta property="og:site_name" content="社團法人宜蘭縣長期照護及社會福祉推廣協會" />
     <meta
@@ -38,26 +40,25 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="長福會｜宜蘭日照中心、失智據點與輔具資源服務" />
     <meta name="twitter:description" content="專業照護、在地深耕、溫暖相伴，為宜蘭長者與家庭提供最堅實的照顧後盾。" />
-    <meta name="twitter:image" content="https://www.changfu.me/assets/images/hero.png" />
+    <meta name="twitter:image" content="https://www.changfu.me/assets/images/og-share.png" />
 
     <title>長福會｜宜蘭日照中心、失智據點與輔具資源服務</title>
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet">
 
     <!-- Styles -->
-    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/style.css?v=2">
 
     <!-- Icons -->
     <script defer src="https://unpkg.com/@phosphor-icons/web@2.1.2"></script>
 
     <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/favicon-192.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 
     <!-- Schema.org JSON-LD -->
     <script type="application/ld+json">
@@ -73,7 +74,7 @@
         "@type": "ImageObject",
         "url": "https://www.changfu.me/assets/images/logo.png"
       },
-      "image": "https://www.changfu.me/assets/images/hero.png",
+      "image": "https://www.changfu.me/assets/images/og-share.png",
       "telephone": "+886-3-958-1020",
       "email": "info@yilan-ltc.org.tw",
       "address": {
@@ -158,129 +159,283 @@
 }
   </script>
   </head>
-  <body>
-    <!-- Skip Navigation (WCAG 2.4.1) -->
-    <a href="#main-content" class="skip-link">跳至主要內容</a>
+<body>
+  <a href="#main-content" class="skip-link">跳至主要內容</a>
 
-    <!-- Header -->
-    <header class="header" id="header" role="banner">
-      <div class="container">
-        <div class="header-inner">
-          <!-- Logo -->
-          <a href="./" class="logo">
-            <img src="assets/images/logo.png" alt="社團法人宜蘭縣長期照護及社會福祉推廣協會 Logo" class="logo-img" style="height: 50px; width: auto; margin-right: 10px;">
-            <div class="logo-text">
-              <span class="logo-title">社團法人宜蘭縣長期照護及社會福祉推廣協會</span>
+  <!-- Header -->
+  <header class="site-header" id="header" role="banner">
+    <div class="container header-inner">
+      <a href="./" class="brand" aria-label="長福會首頁">
+        <img class="brand-mark" src="assets/images/logo-mark.webp" width="121" height="132" alt="">
+        <span class="brand-text">
+          <span class="brand-name">長福會</span>
+          <span class="brand-full">社團法人宜蘭縣長期照護及社會福祉推廣協會</span>
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="主要導覽">
+        <ul class="nav-list">
+          <li class="nav-item"><a href="./" class="nav-link" aria-current="page">首頁</a></li>
+          <li class="nav-item has-menu">
+            <a href="about.html" class="nav-link">關於我們</a>
+            <div class="nav-dropdown">
+              <a href="about.html" class="dropdown-link">協會簡介</a>
+              <a href="about.html#mission" class="dropdown-link">宗旨與願景</a>
+              <a href="about.html#organization" class="dropdown-link">組織架構</a>
             </div>
-          </a>
+          </li>
+          <li class="nav-item has-menu">
+            <a href="services.html" class="nav-link">核心業務</a>
+            <div class="nav-dropdown">
+              <a href="services.html#elder-care" class="dropdown-link">長者照顧服務</a>
+              <a href="services.html#dementia" class="dropdown-link">失智社區服務據點</a>
+              <a href="services.html#assistive" class="dropdown-link">輔具資源服務</a>
+            </div>
+          </li>
+          <li class="nav-item"><a href="news.html" class="nav-link">最新消息</a></li>
+          <li class="nav-item"><a href="courses.html" class="nav-link">課程訓練</a></li>
+          <li class="nav-item"><a href="jobs.html" class="nav-link">招募徵才</a></li>
+          <li class="nav-item"><a href="contact.html" class="nav-link">聯絡我們</a></li>
+        </ul>
+      </nav>
 
-          <!-- Desktop Navigation -->
-          <nav class="nav-desktop" aria-label="主要導覽">
-            <ul class="nav-list">
-              <li class="nav-item">
-                <a href="./" class="nav-link" aria-current="page">首頁</a>
-              </li>
-              <li class="nav-item">
-                <a href="about.html" class="nav-link">關於我們</a>
-                <div class="nav-dropdown">
-                  <a href="about.html" class="dropdown-link">協會簡介</a>
-                  <a href="about.html#mission" class="dropdown-link"
-                    >宗旨與願景</a
-                  >
-                  <a href="about.html#organization" class="dropdown-link"
-                    >組織架構</a
-                  >
-                </div>
-              </li>
-              <li class="nav-item">
-                <a href="services.html" class="nav-link">核心業務</a>
-                <div class="nav-dropdown">
-                  <a href="services.html#elder-care" class="dropdown-link"
-                    >長者照顧服務</a
-                  >
-                  <a href="services.html#dementia" class="dropdown-link"
-                    >失智社區服務據點</a
-                  >
-                  <a href="services.html#assistive" class="dropdown-link"
-                    >輔具資源服務</a
-                  >
-                </div>
-              </li>
-              <li class="nav-item">
-                <a href="news.html" class="nav-link">最新消息</a>
-              </li>
-              <li class="nav-item">
-                <a href="courses.html" class="nav-link">課程訓練</a>
-              </li>
-              <li class="nav-item">
-                <a href="jobs.html" class="nav-link">招募徵才</a>
-              </li>
-              <li class="nav-item">
-                <a href="contact.html" class="nav-link">聯絡我們</a>
-              </li>
-            </ul>
-          </nav>
+      <a href="tel:+88639581020" class="btn btn-primary btn-call" aria-label="撥打服務專線 03-958-1020"><i class="ph ph-phone" aria-hidden="true"></i><span>03-958-1020</span></a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="navMobile"><span></span><span></span></button>
+    </div>
 
-          <!-- Mobile Menu Toggle -->
-          <button class="menu-toggle" id="menuToggle" aria-label="開啟選單" aria-expanded="false" aria-controls="navMobile">
-            <span></span>
-            <span></span>
-            <span></span>
-          </button>
+    <nav class="nav-mobile" id="navMobile" aria-label="行動版導覽">
+      <ul class="nav-list">
+        <li><a href="./" class="nav-link" aria-current="page">首頁</a></li>
+        <li><a href="about.html" class="nav-link">關於我們</a></li>
+        <li><a href="services.html" class="nav-link">核心業務</a></li>
+        <li><a href="news.html" class="nav-link">最新消息</a></li>
+        <li><a href="courses.html" class="nav-link">課程訓練</a></li>
+        <li><a href="jobs.html" class="nav-link">招募徵才</a></li>
+        <li><a href="contact.html" class="nav-link">聯絡我們</a></li>
+      </ul>
+      <a href="tel:+88639581020" class="btn btn-primary btn-lg"><i class="ph ph-phone" aria-hidden="true"></i>撥打服務專線 03-958-1020</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-scene" aria-hidden="true">
+        <svg class="scene" viewBox="0 0 1440 780" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="sc-sky" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="560">
+      <stop offset="0" stop-color="#F7F4EE"/><stop offset=".52" stop-color="#F8E8CC"/><stop offset="1" stop-color="#F4CE98"/>
+    </linearGradient>
+    <radialGradient id="sc-glow" gradientUnits="userSpaceOnUse" cx="1010" cy="560" r="420">
+      <stop offset="0" stop-color="#F7B456" stop-opacity=".55"/><stop offset=".45" stop-color="#F6C98A" stop-opacity=".28"/><stop offset="1" stop-color="#F6C98A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sc-sea" gradientUnits="userSpaceOnUse" x1="0" y1="560" x2="0" y2="662">
+      <stop offset="0" stop-color="#F2D3A6"/><stop offset=".4" stop-color="#D3CBB4"/><stop offset="1" stop-color="#9FB8B8"/>
+    </linearGradient>
+    <linearGradient id="sc-haze" gradientUnits="userSpaceOnUse" x1="0" y1="500" x2="0" y2="620">
+      <stop offset="0" stop-color="#F6D6A2" stop-opacity="0"/><stop offset=".48" stop-color="#F6D6A2" stop-opacity=".62"/><stop offset="1" stop-color="#F6D6A2" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="sc-land"><path d="M0 560H548C596 594 716 632 880 638C1024 644 1164 628 1296 608L1440 594V860H0Z"/></clipPath>
+  </defs>
+  <rect width="1440" height="860" fill="url(#sc-sky)"/>
+  <g class="scene-layer d0"><rect width="1440" height="580" fill="url(#sc-glow)"/></g>
+  <g class="scene-sun"><circle cx="1010" cy="552" r="74" fill="#EA9026"/></g>
+  <g class="scene-layer scene-cloud d1" fill="#fff" opacity=".58">
+    <rect x="806" y="246" width="176" height="26" rx="13"/><circle cx="856" cy="246" r="22"/><circle cx="902" cy="240" r="29"/><circle cx="944" cy="251" r="16"/>
+    <rect x="1118" y="168" width="150" height="22" rx="11"/><circle cx="1164" cy="168" r="19"/><circle cx="1204" cy="163" r="24"/>
+    <rect x="742" y="392" width="124" height="18" rx="9"/><circle cx="780" cy="392" r="15"/><circle cx="814" cy="388" r="19"/>
+  </g>
+  <g class="scene-layer scene-cloud d1" fill="none" stroke="#6F6455" stroke-width="2.5" stroke-linecap="round" opacity=".48">
+    <path d="M1196 232q9-8 18 0q9-8 18 0"/><path d="M1240 254q7-6 14 0q7-6 14 0"/><path d="M1166 258q6-5 12 0q6-5 12 0"/>
+  </g>
+  <g class="scene-layer d2">
+    <path fill="#E9E0CB" d="M0 560V534C58 520 126 524 194 534C266 545 334 530 406 536C468 541 520 551 560 560Z"/>
+    <path fill="#DCD8BC" d="M0 560V547C80 536 170 541 250 549C340 557 430 545 520 553L548 560Z"/>
+  </g>
+  <g class="scene-layer d2">
+    <path fill="url(#sc-sea)" d="M520 560H1310V666H520Z"/>
+    <g stroke="#EA9026" stroke-width="5" stroke-linecap="round" fill="none">
+      <path d="M950 574H1070" opacity=".62"/><path d="M966 588H1054" opacity=".5"/><path d="M982 601H1038" opacity=".38"/><path d="M992 613H1028" opacity=".27"/><path d="M1000 624H1020" opacity=".18"/>
+    </g>
+    <path d="M590 584h40M676 600h28M770 610h46M892 594h32M1104 588h42M1160 608h28" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".55" fill="none"/>
+    <path fill="#A9B8B2" d="M780 560C790 545 808 535 830 534C848 532 866 539 880 549L914 556V560Z"/>
+  </g>
+  <g class="scene-layer d3">
+    <path fill="#D7DBD1" d="M1190 560C1214 538 1242 508 1272 488C1300 470 1318 446 1350 424C1380 405 1410 398 1440 390V560Z"/>
+    <path d="M1190 560C1214 538 1242 508 1272 488C1300 470 1318 446 1350 424C1380 405 1410 398 1440 390" fill="none" stroke="#FBE6C0" stroke-width="2.5" opacity=".8"/>
+    <path fill="#C6CEC4" d="M1236 592C1274 556 1304 526 1340 506C1372 488 1402 478 1440 466V604H1236Z"/>
+    <path d="M1236 592C1274 556 1304 526 1340 506C1372 488 1402 478 1440 466" fill="none" stroke="#F8DDB4" stroke-width="2.5" opacity=".65"/>
+    <path fill="#B3C0B0" d="M1290 616C1332 590 1384 572 1440 562V630H1290Z"/>
+  </g>
+  <g class="scene-layer d4" clip-path="url(#sc-land)">
+    <rect y="560" width="1440" height="300" fill="#D6D8A4"/>
+    <g>
+      <path fill="#DBD09A" d="M-17.5 560.0L151.8 560.0L148.7 567.0L-20.9 567.0 Z"/>
+      <path fill="#F3D5A7" d="M151.8 560.0L275.6 560.0L273.1 567.0L148.7 567.0 Z"/>
+      <path fill="#D6CC95" d="M275.6 560.0L415.9 560.0L414.0 567.0L273.1 567.0 Z"/>
+      <path fill="#F4D9AD" d="M415.9 560.0L563.5 560.0L562.2 567.0L414.0 567.0 Z"/>
+      <path fill="#D1C991" d="M563.5 560.0L729.0 560.0L727.9 567.0L562.2 567.0 Z"/>
+      <path fill="#D8CF98" d="M729.0 560.0L856.4 560.0L855.6 567.0L727.9 567.0 Z"/>
+      <path fill="#F4D9AD" d="M856.4 560.0L982.7 560.0L982.9 567.0L855.6 567.0 Z"/>
+      <path fill="#DFD39D" d="M982.7 560.0L1181.7 560.0L1182.0 567.0L982.9 567.0 Z"/>
+      <path fill="#DBD09A" d="M1181.7 560.0L1304.3 560.0L1305.3 567.0L1182.0 567.0 Z"/>
+      <path fill="#DFD39D" d="M1304.3 560.0L1450.7 560.0L1452.2 567.0L1305.3 567.0 Z"/>
+      <path fill="#E1C999" d="M-20.9 567.0L148.7 567.0L144.3 577.0L-25.8 577.0 Z"/>
+      <path fill="#DDD39C" d="M148.7 567.0L273.1 567.0L269.4 577.0L144.3 577.0 Z"/>
+      <path fill="#F4D9AE" d="M273.1 567.0L414.0 567.0L411.2 577.0L269.4 577.0 Z"/>
+      <path fill="#EAD19C" d="M414.0 567.0L562.2 567.0L560.3 577.0L411.2 577.0 Z"/>
+      <path fill="#D9D099" d="M562.2 567.0L727.9 567.0L726.2 577.0L560.3 577.0 Z"/>
+      <path fill="#ECD5A3" d="M727.9 567.0L855.6 567.0L854.5 577.0L726.2 577.0 Z"/>
+      <path fill="#EAD19C" d="M855.6 567.0L982.9 567.0L983.1 577.0L854.5 577.0 Z"/>
+      <path fill="#F3D5A7" d="M982.9 567.0L1182.0 567.0L1182.6 577.0L983.1 577.0 Z"/>
+      <path fill="#EAD19C" d="M1182.0 567.0L1305.3 567.0L1306.7 577.0L1182.6 577.0 Z"/>
+      <path fill="#E3CC95" d="M1305.3 567.0L1452.2 567.0L1454.2 577.0L1306.7 577.0 Z"/>
+      <path fill="#E5CE97" d="M-25.8 577.0L144.3 577.0L138.1 591.0L-32.5 591.0 Z"/>
+      <path fill="#F1D3A6" d="M144.3 577.0L269.4 577.0L264.4 591.0L138.1 591.0 Z"/>
+      <path fill="#EBD5A3" d="M269.4 577.0L411.2 577.0L407.4 591.0L264.4 591.0 Z"/>
+      <path fill="#E1CB93" d="M411.2 577.0L560.3 577.0L557.6 591.0L407.4 591.0 Z"/>
+      <path fill="#F3D5A7" d="M560.3 577.0L726.2 577.0L723.9 591.0L557.6 591.0 Z"/>
+      <path fill="#E9D19B" d="M726.2 577.0L854.5 577.0L852.9 591.0L723.9 591.0 Z"/>
+      <path fill="#E1CB93" d="M854.5 577.0L983.1 577.0L983.4 591.0L852.9 591.0 Z"/>
+      <path fill="#F3D5A7" d="M983.1 577.0L1182.6 577.0L1183.3 591.0L983.4 591.0 Z"/>
+      <path fill="#D0CB92" d="M1182.6 577.0L1306.7 577.0L1308.6 591.0L1183.3 591.0 Z"/>
+      <path fill="#E5CE97" d="M1306.7 577.0L1454.2 577.0L1457.1 591.0L1308.6 591.0 Z"/>
+      <path fill="#F0D2A6" d="M-32.5 591.0L138.1 591.0L129.2 611.0L-42.2 611.0 Z"/>
+      <path fill="#E7D099" d="M138.1 591.0L264.4 591.0L257.1 611.0L129.2 611.0 Z"/>
+      <path fill="#CBC98F" d="M264.4 591.0L407.4 591.0L402.0 611.0L257.1 611.0 Z"/>
+      <path fill="#CFCC93" d="M407.4 591.0L557.6 591.0L553.7 611.0L402.0 611.0 Z"/>
+      <path fill="#D2CE96" d="M557.6 591.0L723.9 591.0L720.5 611.0L553.7 611.0 Z"/>
+      <path fill="#C5C58A" d="M723.9 591.0L852.9 591.0L850.6 611.0L720.5 611.0 Z"/>
+      <path fill="#DCC596" d="M852.9 591.0L983.4 591.0L983.8 611.0L850.6 611.0 Z"/>
+      <path fill="#CBC98F" d="M983.4 591.0L1183.3 591.0L1184.3 611.0L983.8 611.0 Z"/>
+      <path fill="#D7D29A" d="M1183.3 591.0L1308.6 591.0L1311.4 611.0L1184.3 611.0 Z"/>
+      <path fill="#CFCC93" d="M1308.6 591.0L1457.1 591.0L1461.2 611.0L1311.4 611.0 Z"/>
+      <path fill="#F0D2A6" d="M-42.2 611.0L129.2 611.0L117.7 637.0L-54.9 637.0 Z"/>
+      <path fill="#E5CF97" d="M129.2 611.0L257.1 611.0L247.7 637.0L117.7 637.0 Z"/>
+      <path fill="#E0CB92" d="M257.1 611.0L402.0 611.0L394.9 637.0L247.7 637.0 Z"/>
+      <path fill="#E9D4A2" d="M402.0 611.0L553.7 611.0L548.8 637.0L394.9 637.0 Z"/>
+      <path fill="#DBC78D" d="M553.7 611.0L720.5 611.0L716.2 637.0L548.8 637.0 Z"/>
+      <path fill="#DBC78D" d="M720.5 611.0L850.6 611.0L847.6 637.0L716.2 637.0 Z"/>
+      <path fill="#F3D5A8" d="M850.6 611.0L983.8 611.0L984.3 637.0L847.6 637.0 Z"/>
+      <path fill="#F3D5A8" d="M983.8 611.0L1184.3 611.0L1185.6 637.0L984.3 637.0 Z"/>
+      <path fill="#D2D198" d="M1184.3 611.0L1311.4 611.0L1315.0 637.0L1185.6 637.0 Z"/>
+      <path fill="#D8C293" d="M1311.4 611.0L1461.2 611.0L1466.5 637.0L1315.0 637.0 Z"/>
+      <path fill="#C0C88C" d="M-54.9 637.0L117.7 637.0L102.7 671.0L-71.3 671.0 Z"/>
+      <path fill="#B2BE7F" d="M117.7 637.0L247.7 637.0L235.4 671.0L102.7 671.0 Z"/>
+      <path fill="#F5DBB4" d="M247.7 637.0L394.9 637.0L385.6 671.0L235.4 671.0 Z"/>
+      <path fill="#C4CB8F" d="M394.9 637.0L548.8 637.0L542.2 671.0L385.6 671.0 Z"/>
+      <path fill="#C4CB8F" d="M548.8 637.0L716.2 637.0L710.5 671.0L542.2 671.0 Z"/>
+      <path fill="#E6D4A1" d="M716.2 637.0L847.6 637.0L843.7 671.0L710.5 671.0 Z"/>
+      <path fill="#B2BE7F" d="M847.6 637.0L984.3 637.0L985.0 671.0L843.7 671.0 Z"/>
+      <path fill="#C0C88C" d="M984.3 637.0L1185.6 637.0L1187.4 671.0L985.0 671.0 Z"/>
+      <path fill="#C0C88C" d="M1185.6 637.0L1315.0 637.0L1319.7 671.0L1187.4 671.0 Z"/>
+      <path fill="#C4CB8F" d="M1315.0 637.0L1466.5 637.0L1473.4 671.0L1319.7 671.0 Z"/>
+      <path fill="#B5C686" d="M-71.3 671.0L102.7 671.0L84.1 713.0L-91.7 713.0 Z"/>
+      <path fill="#DECC90" d="M102.7 671.0L235.4 671.0L220.2 713.0L84.1 713.0 Z"/>
+      <path fill="#AFC080" d="M235.4 671.0L385.6 671.0L374.1 713.0L220.2 713.0 Z"/>
+      <path fill="#F2D4A9" d="M385.6 671.0L542.2 671.0L534.2 713.0L374.1 713.0 Z"/>
+      <path fill="#A5B977" d="M542.2 671.0L710.5 671.0L703.5 713.0L534.2 713.0 Z"/>
+      <path fill="#BBC98B" d="M710.5 671.0L843.7 671.0L838.9 713.0L703.5 713.0 Z"/>
+      <path fill="#C4CF92" d="M843.7 671.0L985.0 671.0L985.9 713.0L838.9 713.0 Z"/>
+      <path fill="#D7C689" d="M985.0 671.0L1187.4 671.0L1189.5 713.0L985.9 713.0 Z"/>
+      <path fill="#AFC080" d="M1187.4 671.0L1319.7 671.0L1325.6 713.0L1189.5 713.0 Z"/>
+      <path fill="#EED0A6" d="M1319.7 671.0L1473.4 671.0L1482.0 713.0L1325.6 713.0 Z"/>
+      <path fill="#F5DDB8" d="M-91.7 713.0L84.1 713.0L61.5 764.0L-116.4 764.0 Z"/>
+      <path fill="#D4C586" d="M84.1 713.0L220.2 713.0L201.7 764.0L61.5 764.0 Z"/>
+      <path fill="#DCCB8E" d="M220.2 713.0L374.1 713.0L360.2 764.0L201.7 764.0 Z"/>
+      <path fill="#BFCE90" d="M374.1 713.0L534.2 713.0L524.4 764.0L360.2 764.0 Z"/>
+      <path fill="#DCCB8E" d="M534.2 713.0L703.5 713.0L695.0 764.0L524.4 764.0 Z"/>
+      <path fill="#B5C888" d="M703.5 713.0L838.9 713.0L833.0 764.0L695.0 764.0 Z"/>
+      <path fill="#BFCE90" d="M838.9 713.0L985.9 713.0L987.0 764.0L833.0 764.0 Z"/>
+      <path fill="#B5C888" d="M985.9 713.0L1189.5 713.0L1192.1 764.0L987.0 764.0 Z"/>
+      <path fill="#AFC483" d="M1189.5 713.0L1325.6 713.0L1332.7 764.0L1192.1 764.0 Z"/>
+      <path fill="#B5C888" d="M1325.6 713.0L1482.0 713.0L1492.4 764.0L1332.7 764.0 Z"/>
+      <path fill="#F2D4A9" d="M-116.4 764.0L61.5 764.0L35.8 822.0L-144.6 822.0 Z"/>
+      <path fill="#EDCFA6" d="M61.5 764.0L201.7 764.0L180.8 822.0L35.8 822.0 Z"/>
+      <path fill="#9DB672" d="M201.7 764.0L360.2 764.0L344.4 822.0L180.8 822.0 Z"/>
+      <path fill="#BFAE80" d="M360.2 764.0L524.4 764.0L513.3 822.0L344.4 822.0 Z"/>
+      <path fill="#C8B788" d="M524.4 764.0L695.0 764.0L685.3 822.0L513.3 822.0 Z"/>
+      <path fill="#F5DDB8" d="M695.0 764.0L833.0 764.0L826.4 822.0L685.3 822.0 Z"/>
+      <path fill="#9DB672" d="M833.0 764.0L987.0 764.0L988.2 822.0L826.4 822.0 Z"/>
+      <path fill="#B5C888" d="M987.0 764.0L1192.1 764.0L1195.1 822.0L988.2 822.0 Z"/>
+      <path fill="#DCCB8E" d="M1192.1 764.0L1332.7 764.0L1340.7 822.0L1195.1 822.0 Z"/>
+      <path fill="#B5C888" d="M1332.7 764.0L1492.4 764.0L1504.2 822.0L1340.7 822.0 Z"/>
+      <path fill="#F5DDB8" d="M-144.6 822.0L35.8 822.0L19.0 860.0L-163.0 860.0 Z"/>
+      <path fill="#CDBE7E" d="M35.8 822.0L180.8 822.0L167.0 860.0L19.0 860.0 Z"/>
+      <path fill="#DCCB8E" d="M180.8 822.0L344.4 822.0L334.0 860.0L167.0 860.0 Z"/>
+      <path fill="#AFC483" d="M344.4 822.0L513.3 822.0L506.0 860.0L334.0 860.0 Z"/>
+      <path fill="#DCCB8E" d="M513.3 822.0L685.3 822.0L679.0 860.0L506.0 860.0 Z"/>
+      <path fill="#D4C586" d="M685.3 822.0L826.4 822.0L822.0 860.0L679.0 860.0 Z"/>
+      <path fill="#C8B788" d="M826.4 822.0L988.2 822.0L989.0 860.0L822.0 860.0 Z"/>
+      <path fill="#CDBE7E" d="M988.2 822.0L1195.1 822.0L1197.0 860.0L989.0 860.0 Z"/>
+      <path fill="#DCCB8E" d="M1195.1 822.0L1340.7 822.0L1346.0 860.0L1197.0 860.0 Z"/>
+      <path fill="#D4C586" d="M1340.7 822.0L1504.2 822.0L1512.0 860.0L1346.0 860.0 Z"/>
+    </g>
+    <g fill="none" stroke="#FBF3DA" stroke-width="1.4" opacity=".55">
+      <path d="M-167.8 560L-338.0 860"/><path d="M-17.5 560L-163.0 860"/><path d="M151.8 560L19.0 860"/><path d="M275.6 560L167.0 860"/><path d="M415.9 560L334.0 860"/><path d="M563.5 560L506.0 860"/><path d="M729.0 560L679.0 860"/><path d="M856.4 560L822.0 860"/><path d="M982.7 560L989.0 860"/><path d="M1181.7 560L1197.0 860"/><path d="M1304.3 560L1346.0 860"/><path d="M1450.7 560L1512.0 860"/><path d="M1611.6 560L1690.0 860"/><path d="M1755.9 560L1857.0 860"/>
+    </g>
+    <g>
+      <ellipse cx="60" cy="568" rx="7.4" ry="6.0" fill="#8FA974"/>
+      <ellipse cx="69" cy="564" rx="7.6" ry="6.2" fill="#8FA974"/>
+      <ellipse cx="150" cy="572" rx="9.0" ry="7.4" fill="#7D9962"/>
+      <ellipse cx="161" cy="569" rx="8.3" ry="6.8" fill="#8FA974"/>
+      <ellipse cx="232" cy="565" rx="9.3" ry="7.7" fill="#7D9962"/>
+      <ellipse cx="242" cy="568" rx="7.1" ry="5.8" fill="#7D9962"/>
+      <ellipse cx="338" cy="567" rx="6.9" ry="5.6" fill="#8FA974"/>
+      <ellipse cx="347" cy="568" rx="8.7" ry="7.1" fill="#6F8E56"/>
+      <ellipse cx="452" cy="568" rx="7.1" ry="5.8" fill="#6F8E56"/>
+      <ellipse cx="459" cy="567" rx="8.3" ry="6.8" fill="#8FA974"/>
+      <ellipse cx="471" cy="566" rx="8.6" ry="7.0" fill="#8FA974"/>
+      <ellipse cx="520" cy="572" rx="7.1" ry="5.8" fill="#7D9962"/>
+      <ellipse cx="530" cy="573" rx="6.5" ry="5.3" fill="#7D9962"/>
+      <ellipse cx="539" cy="571" rx="9.2" ry="7.6" fill="#7D9962"/>
+      <ellipse cx="668" cy="604" rx="6.7" ry="5.5" fill="#7D9962"/>
+      <ellipse cx="678" cy="604" rx="6.1" ry="5.0" fill="#7D9962"/>
+      <ellipse cx="742" cy="612" rx="9.8" ry="8.0" fill="#6F8E56"/>
+      <ellipse cx="751" cy="614" rx="7.6" ry="6.2" fill="#6F8E56"/>
+      <ellipse cx="763" cy="610" rx="9.7" ry="8.0" fill="#6F8E56"/>
+      <ellipse cx="1180" cy="618" rx="8.5" ry="7.0" fill="#7D9962"/>
+      <ellipse cx="1189" cy="618" rx="9.5" ry="7.8" fill="#8FA974"/>
+      <ellipse cx="1198" cy="619" rx="6.8" ry="5.6" fill="#6F8E56"/>
+      <ellipse cx="1262" cy="614" rx="9.9" ry="8.1" fill="#8FA974"/>
+      <ellipse cx="1271" cy="614" rx="7.3" ry="6.0" fill="#6F8E56"/>
+      <ellipse cx="300" cy="589" rx="7.8" ry="6.4" fill="#6F8E56"/>
+      <ellipse cx="309" cy="591" rx="9.7" ry="7.9" fill="#7D9962"/>
+      <ellipse cx="96" cy="597" rx="8.1" ry="6.7" fill="#6F8E56"/>
+      <ellipse cx="106" cy="598" rx="6.6" ry="5.4" fill="#6F8E56"/>
+    </g>
+    <g transform="translate(700 608)"><rect x="0" y="-9.0" width="20" height="9.0" fill="#F7EAD2"/><path d="M-2.0 -9.0L10.0 -17.4L22.0 -9.0Z" fill="#B5683A"/><rect x="11.6" y="-7.0" width="2.8" height="3.2" fill="#EA9026"/></g><g transform="translate(790 626)"><rect x="0" y="-10.8" width="24" height="10.8" fill="#F7EAD2"/><path d="M-2.4 -10.8L12.0 -20.9L26.4 -10.8Z" fill="#B5683A"/><rect x="13.9" y="-8.4" width="3.4" height="3.8" fill="#EA9026"/></g><g transform="translate(1150 628)"><rect x="0" y="-9.9" width="22" height="9.9" fill="#F7EAD2"/><path d="M-2.2 -9.9L11.0 -19.1L24.2 -9.9Z" fill="#B5683A"/><rect x="12.8" y="-7.7" width="3.1" height="3.5" fill="#EA9026"/></g><g transform="translate(214 590)"><rect x="0" y="-8.1" width="18" height="8.1" fill="#F7EAD2"/><path d="M-1.8 -8.1L9.0 -15.7L19.8 -8.1Z" fill="#B5683A"/><rect x="10.4" y="-6.3" width="2.5" height="2.9" fill="#EA9026"/></g><g transform="translate(424 584)"><rect x="0" y="-7.2" width="16" height="7.2" fill="#F7EAD2"/><path d="M-1.6 -7.2L8.0 -13.9L17.6 -7.2Z" fill="#B5683A"/><rect x="9.3" y="-5.6" width="2.2" height="2.6" fill="#EA9026"/></g><g transform="translate(1218 616)"><rect x="0" y="-7.2" width="16" height="7.2" fill="#F7EAD2"/><path d="M-1.6 -7.2L8.0 -13.9L17.6 -7.2Z" fill="#B5683A"/><rect x="9.3" y="-5.6" width="2.2" height="2.6" fill="#EA9026"/></g>
+  </g>
+  <path class="scene-layer d4" d="M548 560C596 594 716 632 880 638C1024 644 1164 628 1296 608L1440 594" fill="none" stroke="#FFF6E2" stroke-width="3" opacity=".8"/>
+  <rect class="scene-layer d4" y="500" width="1440" height="120" fill="url(#sc-haze)"/>
+</svg>
+      </div>
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <p class="eyebrow hero-reveal d0"><span class="sun-dot" aria-hidden="true"></span>社團法人 ・ 非營利組織</p>
+          <h1 class="hero-title hero-reveal d1" id="hero-heading"><span class="t-lead">宜蘭長照服務<span class="t-colon">：</span></span><span class="t-sub">日間照顧、失智支持與輔具資源</span></h1>
+          <p class="hero-description hero-reveal d2">社團法人宜蘭縣長期照護及社會福祉推廣協會（長福會）是服務宜蘭縣的非營利組織，提供長者日間照顧、失智社區服務據點及輔具資源服務。日照據點位於冬山與蘇澳；服務諮詢請撥 <span class="nowrap">03-958-1020</span>。</p>
+          <div class="hero-actions hero-reveal d3">
+            <a href="services.html" class="btn btn-primary btn-lg">瀏覽我們的服務</a>
+            <a href="contact.html" class="btn btn-secondary btn-lg">聯絡我們</a>
+          </div>
         </div>
       </div>
 
-      <!-- Mobile Navigation -->
-      <nav class="nav-mobile" id="navMobile" aria-label="行動版導覽">
-        <ul class="nav-list">
-          <li><a href="./" class="nav-link">首頁</a></li>
-          <li><a href="about.html" class="nav-link">關於我們</a></li>
-          <li><a href="services.html" class="nav-link">核心業務</a></li>
-          <li><a href="news.html" class="nav-link">最新消息</a></li>
-          <li><a href="courses.html" class="nav-link">課程訓練</a></li>
-          <li><a href="jobs.html" class="nav-link">招募徵才</a></li>
-          <li><a href="contact.html" class="nav-link">聯絡我們</a></li>
-        </ul>
-      </nav>
-    </header>
-
-    <!-- Main Content -->
-    <main id="main-content">
-
-    <!-- Hero Section -->
-    <section class="hero" aria-labelledby="hero-heading">
-      <div class="container">
-        <div class="hero-inner">
-          <div class="hero-content">
-            <span class="hero-badge">社團法人 ・ 非營利組織</span>
-            <h1 class="hero-title" id="hero-heading">
-              宜蘭長照服務：<br />
-              日間照顧、失智支持與輔具資源
-            </h1>
-            <p class="hero-description">
-              社團法人宜蘭縣長期照護及社會福祉推廣協會（長福會）是服務宜蘭縣的非營利組織，提供長者日間照顧、失智社區服務據點及輔具資源服務。日照據點位於冬山與蘇澳；服務諮詢請撥 03-958-1020。
-            </p>
-            <div class="hero-actions">
-              <a href="services.html" class="btn btn-primary btn-lg"
-                >瀏覽我們的服務</a
-              >
-              <a href="contact.html" class="btn btn-secondary btn-lg"
-                >聯絡我們</a
-              >
+      <div class="hero-dock">
+        <div class="container hero-reveal d4">
+          <div class="dock">
+            <div class="dock-call">
+              <p class="dock-label">服務專線・週一至週五 08:00–17:00</p>
+              <a class="dock-phone" href="tel:+88639581020" aria-label="撥打服務專線 03-958-1020">03-958-1020</a>
+              <p class="dock-status" data-hours hidden><span class="sun-dot" aria-hidden="true"></span><span data-hours-state></span></p>
             </div>
-          </div>
-          <div class="hero-image">
-            <img 
-              src="assets/images/hero.png" 
-              alt="照服員與長者溫馨互動" 
-              style="
-                width: 100%; 
-                height: 400px; 
-                object-fit: cover; 
-                border-radius: var(--radius-xl); 
-                box-shadow: var(--shadow-xl);
-              "
-            >
+            <nav class="dock-links" aria-label="服務快速入口">
+              <a href="services.html#elder-care"><span class="dock-ico"><i class="ph ph-house" aria-hidden="true"></i></span><span class="dock-text"><strong>長者照顧服務</strong><small>冬山・蘇澳日照</small></span></a>
+              <a href="services.html#dementia"><span class="dock-ico"><i class="ph ph-brain" aria-hidden="true"></i></span><span class="dock-text"><strong>失智社區服務據點</strong><small>礁溪・冬山・羅東・三星</small></span></a>
+              <a href="services.html#assistive"><span class="dock-ico"><i class="ph ph-wheelchair" aria-hidden="true"></i></span><span class="dock-text"><strong>輔具資源服務</strong><small>宜蘭市</small></span></a>
+            </nav>
           </div>
         </div>
       </div>
@@ -297,251 +452,198 @@
       </div>
     </section>
 
-    <!-- Services Section -->
-    <section class="section services-section" id="services">
+    <!-- Services -->
+    <section class="section services-section" id="services" aria-labelledby="services-heading">
       <div class="container">
-        <div class="section-header reveal">
-          <h2 class="section-title">核心業務</h2>
-          <p class="section-subtitle">
-            我們提供多元的長期照顧服務，滿足長者與家庭的不同需求
-          </p>
+        <div class="section-head reveal">
+          <h2 class="section-title" id="services-heading">核心業務</h2>
+          <p class="section-subtitle">我們提供多元的長期照顧服務，滿足長者與家庭的不同需求</p>
         </div>
-
         <div class="services-grid" id="servicesGrid">
 <!-- search:servicesGrid -->
-<div class="service-card reveal">
-      <div class="service-icon"><i class="ph ph-house"></i></div>
-      <h3 class="service-title">長者照顧服務</h3>
-      <p class="service-description">本會附設多處社區式長照機構，提供日間照顧服務，讓長者在熟悉的社區環境中獲得生活照顧、健康促進及休閒社會參與活動。</p>
-      <div class="service-features">
-
-          <span class="feature-tag">日間照顧服務</span>
-
-          <span class="feature-tag">生活照顧</span>
-
-          <span class="feature-tag">健康促進</span>
-
-          <span class="feature-tag">休閒活動與社會參與</span>
-
+<article class="service-card reveal">
+      <div class="service-media">
+        <img src="assets/images/services/elder-care.webp" alt="" width="960" height="960" loading="lazy">
+        <span class="service-icon"><i class="ph ph-house" aria-hidden="true"></i></span>
       </div>
-      <a href="services.html#elder-care" class="card-link" aria-label="瞭解更多關於長者照顧服務">
-        瞭解更多 →
-      </a>
-    </div>
-
-    <div class="service-card reveal">
-      <div class="service-icon"><i class="ph ph-brain"></i></div>
-      <h3 class="service-title">失智社區服務據點</h3>
-      <p class="service-description">本會於礁溪、冬山、羅東及三星設置失智社區服務據點（樂智據點），提供在地化之失智照護與支持服務，協助長者維持生活功能。</p>
-      <div class="service-features">
-
-          <span class="feature-tag">認知功能促進活動</span>
-
-          <span class="feature-tag">預防及延緩失能課程</span>
-
-          <span class="feature-tag">共餐與社會參與活動</span>
-
-          <span class="feature-tag">照顧者支持團體</span>
-
+      <div class="service-body">
+        <p class="service-no">01</p>
+        <h3 class="service-title">長者照顧服務</h3>
+        <p class="service-description">本會附設多處社區式長照機構，提供日間照顧服務，讓長者在熟悉的社區環境中獲得生活照顧、健康促進及休閒社會參與活動。</p>
+        <ul class="service-features">
+          <li>日間照顧服務</li><li>生活照顧</li><li>健康促進</li><li>休閒活動與社會參與</li>
+        </ul>
+        <a href="services.html#elder-care" class="card-link" aria-label="瞭解更多關於長者照顧服務">瞭解更多<i class="ph ph-arrow-right" aria-hidden="true"></i></a>
       </div>
-      <a href="services.html#dementia" class="card-link" aria-label="瞭解更多關於失智社區服務據點">
-        瞭解更多 →
-      </a>
-    </div>
-
-    <div class="service-card reveal">
-      <div class="service-icon"><i class="ph ph-wheelchair"></i></div>
-      <h3 class="service-title">輔具資源服務</h3>
-      <p class="service-description">本會承接「宜蘭縣溪北輔具資源中心」，提供單一窗口之輔具服務，協助民眾獲得適當輔具，提升生活自立能力。</p>
-      <div class="service-features">
-
-          <span class="feature-tag">輔具諮詢服務</span>
-
-          <span class="feature-tag">輔具需求評估</span>
-
-          <span class="feature-tag">輔具回收再利用</span>
-
-          <span class="feature-tag">輔具借用服務</span>
-
+    </article>
+    <article class="service-card reveal">
+      <div class="service-media">
+        <img src="assets/images/services/dementia.webp" alt="" width="960" height="960" loading="lazy">
+        <span class="service-icon"><i class="ph ph-brain" aria-hidden="true"></i></span>
       </div>
-      <a href="services.html#assistive" class="card-link" aria-label="瞭解更多關於輔具資源服務">
-        瞭解更多 →
-      </a>
-    </div>
+      <div class="service-body">
+        <p class="service-no">02</p>
+        <h3 class="service-title">失智社區服務據點</h3>
+        <p class="service-description">本會於礁溪、冬山、羅東及三星設置失智社區服務據點（樂智據點），提供在地化之失智照護與支持服務，協助長者維持生活功能。</p>
+        <ul class="service-features">
+          <li>認知功能促進活動</li><li>預防及延緩失能課程</li><li>共餐與社會參與活動</li><li>照顧者支持團體</li>
+        </ul>
+        <a href="services.html#dementia" class="card-link" aria-label="瞭解更多關於失智社區服務據點">瞭解更多<i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+      </div>
+    </article>
+    <article class="service-card reveal">
+      <div class="service-media">
+        <img src="assets/images/locations/atrc.webp" alt="" width="960" height="960" loading="lazy">
+        <span class="service-icon"><i class="ph ph-wheelchair" aria-hidden="true"></i></span>
+      </div>
+      <div class="service-body">
+        <p class="service-no">03</p>
+        <h3 class="service-title">輔具資源服務</h3>
+        <p class="service-description">本會承接「宜蘭縣溪北輔具資源中心」，提供單一窗口之輔具服務，協助民眾獲得適當輔具，提升生活自立能力。</p>
+        <ul class="service-features">
+          <li>輔具諮詢服務</li><li>輔具需求評估</li><li>輔具回收再利用</li><li>輔具借用服務</li>
+        </ul>
+        <a href="services.html#assistive" class="card-link" aria-label="瞭解更多關於輔具資源服務">瞭解更多<i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+      </div>
+    </article>
 <!-- /search:servicesGrid -->
         </div>
       </div>
     </section>
 
-    <!-- Locations Section -->
-    <section class="section locations-section" id="locations">
+    <!-- Locations -->
+    <section class="section section--wash locations-section" id="locations" aria-labelledby="locations-heading">
       <div class="container">
-        <div class="section-header reveal">
-          <h2 class="section-title">服務據點</h2>
-          <p class="section-subtitle">
-            我們在宜蘭縣各鄉鎮設有服務據點，提供在地化的照顧服務
-          </p>
+        <div class="section-head reveal">
+          <h2 class="section-title" id="locations-heading">服務據點</h2>
+          <p class="section-subtitle">我們在宜蘭縣各鄉鎮設有服務據點，提供在地化的照顧服務</p>
         </div>
-
-        <!-- Filter -->
-        <div class="text-center mb-xl reveal">
-          <button
-            class="btn btn-primary btn-sm filter-btn active"
-            data-filter="all"
-          >
-            全部據點
-          </button>
-          <button
-            class="btn btn-outline btn-sm filter-btn"
-            data-filter="長照機構"
-          >
-            長照機構
-          </button>
-          <button
-            class="btn btn-outline btn-sm filter-btn"
-            data-filter="樂智據點"
-          >
-            樂智據點
-          </button>
-          <button
-            class="btn btn-outline btn-sm filter-btn"
-            data-filter="輔具中心"
-          >
-            輔具中心
-          </button>
-        </div>
-
-        <div class="locations-grid" id="locationsGrid">
+        <div class="finder" id="finder">
+          <div class="finder-map" id="finderMap"></div>
+          <div class="finder-main">
+            <div class="finder-bar" role="group" aria-label="依類型篩選據點">
+              <button class="chip active" type="button" data-filter="all" aria-pressed="true">全部據點</button>
+              <button class="chip" type="button" data-filter="長照機構" aria-pressed="false">長照機構</button>
+              <button class="chip" type="button" data-filter="樂智據點" aria-pressed="false">樂智據點</button>
+              <button class="chip" type="button" data-filter="輔具中心" aria-pressed="false">輔具中心</button>
+              <button class="finder-reset text-link" type="button" hidden>顯示全部鄉鎮</button>
+            </div>
+            <div class="location-list" id="locationsGrid">
 <!-- search:locationsGrid -->
-<div class="location-card reveal ">
-        <div class="location-image">
-          <img src="assets/images/locations/babao.png" alt="八寶社區長照機構" loading="lazy">
-          <div class="location-tag">長照機構</div>
-        </div>
-        <div class="location-content">
-          <div class="location-icon"><i class="ph ph-house"></i></div>
-          <h3 class="location-title">八寶社區長照機構</h3>
-          <div class="location-info">
-            <p><span>📍</span> 冬山 | 台灣宜蘭縣冬山鄉八寶路 25 號</p>
-            <p><span>📞</span> +886 3 958 1020</p>
-          </div>
-          <a href="contact.html" class="location-link">聯絡我們 →</a>
-        </div>
-      </div>
+<article class="location-card reveal" data-id="babao" data-type="長照機構" data-town="冬山">
+      <img class="location-thumb" src="assets/images/locations/babao-sm.webp" alt="八寶社區長照機構" width="480" height="480" loading="lazy">
+      <div class="location-body">
+        <p class="location-type"><i class="ph ph-house" aria-hidden="true"></i>長照機構</p>
+        <h3 class="location-title">八寶社區長照機構</h3>
+        <p class="location-address"><span class="loc-town">冬山</span><span class="loc-addr">台灣宜蘭縣冬山鄉八寶路 25 號</span></p>
+        <p class="location-hours"><i class="ph ph-clock" aria-hidden="true"></i>週一至週五 08:00-17:00</p>
+        <div class="location-actions">
+          <a class="loc-action" href="tel:+88639581020"><i class="ph ph-phone" aria-hidden="true"></i>+886 3 958 1020</a>
+          <a class="loc-action" href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E7%81%A3%E5%AE%9C%E8%98%AD%E7%B8%A3%E5%86%AC%E5%B1%B1%E9%84%89%E5%85%AB%E5%AF%B6%E8%B7%AF%2025%20%E8%99%9F" target="_blank" rel="noopener"><i class="ph ph-map-trifold" aria-hidden="true"></i>地圖</a>
 
-      <div class="location-card reveal ">
-        <div class="location-image">
-          <img src="assets/images/locations/suxi.png" alt="蘇西社區長照機構" loading="lazy">
-          <div class="location-tag">長照機構</div>
-        </div>
-        <div class="location-content">
-          <div class="location-icon"><i class="ph ph-house"></i></div>
-          <h3 class="location-title">蘇西社區長照機構</h3>
-          <div class="location-info">
-            <p><span>📍</span> 蘇澳 | 宜蘭縣蘇澳鎮志成路 62 號 2F</p>
-            <p><span>📞</span> +886 3 958 1020</p>
-          </div>
-          <a href="contact.html" class="location-link">聯絡我們 →</a>
         </div>
       </div>
+    </article>
+    <article class="location-card reveal" data-id="suxi" data-type="長照機構" data-town="蘇澳">
+      <img class="location-thumb" src="assets/images/locations/suxi-sm.webp" alt="蘇西社區長照機構" width="480" height="480" loading="lazy">
+      <div class="location-body">
+        <p class="location-type"><i class="ph ph-house" aria-hidden="true"></i>長照機構</p>
+        <h3 class="location-title">蘇西社區長照機構</h3>
+        <p class="location-address"><span class="loc-town">蘇澳</span><span class="loc-addr">宜蘭縣蘇澳鎮志成路 62 號 2F</span></p>
+        <p class="location-hours"><i class="ph ph-clock" aria-hidden="true"></i>週一至週五 08:00-17:00</p>
+        <div class="location-actions">
+          <a class="loc-action" href="tel:+88639581020"><i class="ph ph-phone" aria-hidden="true"></i>+886 3 958 1020</a>
+          <a class="loc-action" href="https://www.google.com/maps/search/?api=1&query=%E5%AE%9C%E8%98%AD%E7%B8%A3%E8%98%87%E6%BE%B3%E9%8E%AE%E5%BF%97%E6%88%90%E8%B7%AF%2062%20%E8%99%9F%202F" target="_blank" rel="noopener"><i class="ph ph-map-trifold" aria-hidden="true"></i>地圖</a>
 
-      <div class="location-card reveal dementia">
-        <div class="location-image">
-          <img src="assets/images/locations/jiaoxi.png" alt="礁溪樂智據點" loading="lazy">
-          <div class="location-tag">樂智據點</div>
-        </div>
-        <div class="location-content">
-          <div class="location-icon"><i class="ph ph-brain"></i></div>
-          <h3 class="location-title">礁溪樂智據點</h3>
-          <div class="location-info">
-            <p><span>📍</span> 礁溪 | 宜蘭縣礁溪鄉礁溪路三段 19 號</p>
-            <p><span>📞</span> 0958-595903</p>
-          </div>
-          <a href="contact.html" class="location-link">聯絡我們 →</a>
         </div>
       </div>
+    </article>
+    <article class="location-card reveal" data-id="jiaoxi-dementia" data-type="樂智據點" data-town="礁溪">
+      <img class="location-thumb" src="assets/images/locations/jiaoxi-sm.webp" alt="礁溪樂智據點" width="480" height="480" loading="lazy">
+      <div class="location-body">
+        <p class="location-type"><i class="ph ph-brain" aria-hidden="true"></i>樂智據點</p>
+        <h3 class="location-title">礁溪樂智據點</h3>
+        <p class="location-address"><span class="loc-town">礁溪</span><span class="loc-addr">宜蘭縣礁溪鄉礁溪路三段 19 號</span></p>
+        <p class="location-hours"><i class="ph ph-clock" aria-hidden="true"></i>請洽詢</p>
+        <div class="location-actions">
+          <a class="loc-action" href="tel:0958595903"><i class="ph ph-phone" aria-hidden="true"></i>0958-595903</a>
+          <a class="loc-action" href="https://www.google.com/maps/search/?api=1&query=%E5%AE%9C%E8%98%AD%E7%B8%A3%E7%A4%81%E6%BA%AA%E9%84%89%E7%A4%81%E6%BA%AA%E8%B7%AF%E4%B8%89%E6%AE%B5%2019%20%E8%99%9F" target="_blank" rel="noopener"><i class="ph ph-map-trifold" aria-hidden="true"></i>地圖</a>
 
-      <div class="location-card reveal dementia">
-        <div class="location-image">
-          <img src="assets/images/locations/dongshan.png" alt="冬山樂智據點" loading="lazy">
-          <div class="location-tag">樂智據點</div>
-        </div>
-        <div class="location-content">
-          <div class="location-icon"><i class="ph ph-brain"></i></div>
-          <h3 class="location-title">冬山樂智據點</h3>
-          <div class="location-info">
-            <p><span>📍</span> 冬山 | 宜蘭縣冬山鄉照安路 56 號</p>
-            <p><span>📞</span> 0958-595903</p>
-          </div>
-          <a href="contact.html" class="location-link">聯絡我們 →</a>
         </div>
       </div>
+    </article>
+    <article class="location-card reveal" data-id="dongshan-dementia" data-type="樂智據點" data-town="冬山">
+      <img class="location-thumb" src="assets/images/locations/dongshan-sm.webp" alt="冬山樂智據點" width="480" height="480" loading="lazy">
+      <div class="location-body">
+        <p class="location-type"><i class="ph ph-brain" aria-hidden="true"></i>樂智據點</p>
+        <h3 class="location-title">冬山樂智據點</h3>
+        <p class="location-address"><span class="loc-town">冬山</span><span class="loc-addr">宜蘭縣冬山鄉照安路 56 號</span></p>
+        <p class="location-hours"><i class="ph ph-clock" aria-hidden="true"></i>請洽詢</p>
+        <div class="location-actions">
+          <a class="loc-action" href="tel:0958595903"><i class="ph ph-phone" aria-hidden="true"></i>0958-595903</a>
+          <a class="loc-action" href="https://www.google.com/maps/search/?api=1&query=%E5%AE%9C%E8%98%AD%E7%B8%A3%E5%86%AC%E5%B1%B1%E9%84%89%E7%85%A7%E5%AE%89%E8%B7%AF%2056%20%E8%99%9F" target="_blank" rel="noopener"><i class="ph ph-map-trifold" aria-hidden="true"></i>地圖</a>
 
-      <div class="location-card reveal dementia">
-        <div class="location-image">
-          <img src="assets/images/locations/luodong.png" alt="羅東樂智據點" loading="lazy">
-          <div class="location-tag">樂智據點</div>
-        </div>
-        <div class="location-content">
-          <div class="location-icon"><i class="ph ph-brain"></i></div>
-          <h3 class="location-title">羅東樂智據點</h3>
-          <div class="location-info">
-            <p><span>📍</span> 羅東 | 宜蘭縣羅東鎮光榮路 83 號</p>
-            <p><span>📞</span> 03-9550044</p>
-          </div>
-          <a href="contact.html" class="location-link">聯絡我們 →</a>
         </div>
       </div>
+    </article>
+    <article class="location-card reveal" data-id="luodong-dementia" data-type="樂智據點" data-town="羅東">
+      <img class="location-thumb" src="assets/images/locations/luodong-sm.webp" alt="羅東樂智據點" width="480" height="480" loading="lazy">
+      <div class="location-body">
+        <p class="location-type"><i class="ph ph-brain" aria-hidden="true"></i>樂智據點</p>
+        <h3 class="location-title">羅東樂智據點</h3>
+        <p class="location-address"><span class="loc-town">羅東</span><span class="loc-addr">宜蘭縣羅東鎮光榮路 83 號</span></p>
+        <p class="location-hours"><i class="ph ph-clock" aria-hidden="true"></i>請洽詢</p>
+        <div class="location-actions">
+          <a class="loc-action" href="tel:039550044"><i class="ph ph-phone" aria-hidden="true"></i>03-9550044</a>
+          <a class="loc-action" href="https://www.google.com/maps/search/?api=1&query=%E5%AE%9C%E8%98%AD%E7%B8%A3%E7%BE%85%E6%9D%B1%E9%8E%AE%E5%85%89%E6%A6%AE%E8%B7%AF%2083%20%E8%99%9F" target="_blank" rel="noopener"><i class="ph ph-map-trifold" aria-hidden="true"></i>地圖</a>
 
-      <div class="location-card reveal dementia">
-        <div class="location-image">
-          <img src="assets/images/locations/sanxing.png" alt="三星樂智據點" loading="lazy">
-          <div class="location-tag">樂智據點</div>
-        </div>
-        <div class="location-content">
-          <div class="location-icon"><i class="ph ph-brain"></i></div>
-          <h3 class="location-title">三星樂智據點</h3>
-          <div class="location-info">
-            <p><span>📍</span> 三星 | 宜蘭縣三星鄉三星路一段 548 號</p>
-            <p><span>📞</span> 0958-595903</p>
-          </div>
-          <a href="contact.html" class="location-link">聯絡我們 →</a>
         </div>
       </div>
+    </article>
+    <article class="location-card reveal" data-id="sanxing-dementia" data-type="樂智據點" data-town="三星">
+      <img class="location-thumb" src="assets/images/locations/sanxing-sm.webp" alt="三星樂智據點" width="480" height="480" loading="lazy">
+      <div class="location-body">
+        <p class="location-type"><i class="ph ph-brain" aria-hidden="true"></i>樂智據點</p>
+        <h3 class="location-title">三星樂智據點</h3>
+        <p class="location-address"><span class="loc-town">三星</span><span class="loc-addr">宜蘭縣三星鄉三星路一段 548 號</span></p>
+        <p class="location-hours"><i class="ph ph-clock" aria-hidden="true"></i>請洽詢</p>
+        <div class="location-actions">
+          <a class="loc-action" href="tel:0958595903"><i class="ph ph-phone" aria-hidden="true"></i>0958-595903</a>
+          <a class="loc-action" href="https://www.google.com/maps/search/?api=1&query=%E5%AE%9C%E8%98%AD%E7%B8%A3%E4%B8%89%E6%98%9F%E9%84%89%E4%B8%89%E6%98%9F%E8%B7%AF%E4%B8%80%E6%AE%B5%20548%20%E8%99%9F" target="_blank" rel="noopener"><i class="ph ph-map-trifold" aria-hidden="true"></i>地圖</a>
 
-      <div class="location-card reveal assistive">
-        <div class="location-image">
-          <img src="assets/images/locations/atrc.png" alt="宜蘭縣溪北輔具資源中心" loading="lazy">
-          <div class="location-tag">輔具中心</div>
-        </div>
-        <div class="location-content">
-          <div class="location-icon"><i class="ph ph-wheelchair"></i></div>
-          <h3 class="location-title">宜蘭縣溪北輔具資源中心</h3>
-          <div class="location-info">
-            <p><span>📍</span> 宜蘭市 | 宜蘭縣宜蘭市聖後街 141 號</p>
-            <p><span>📞</span> 03-9320920</p>
-          </div>
-          <a href="https://yilanatrc.com.tw" target="_blank" class="location-link">前往網站 →</a>
         </div>
       </div>
+    </article>
+    <article class="location-card reveal" data-id="atrc" data-type="輔具中心" data-town="宜蘭市">
+      <img class="location-thumb" src="assets/images/locations/atrc-sm.webp" alt="宜蘭縣溪北輔具資源中心" width="480" height="480" loading="lazy">
+      <div class="location-body">
+        <p class="location-type"><i class="ph ph-wheelchair" aria-hidden="true"></i>輔具中心</p>
+        <h3 class="location-title">宜蘭縣溪北輔具資源中心</h3>
+        <p class="location-address"><span class="loc-town">宜蘭市</span><span class="loc-addr">宜蘭縣宜蘭市聖後街 141 號</span></p>
+        <p class="location-hours"><i class="ph ph-clock" aria-hidden="true"></i>週一至週五 08:00-12:00、13:00-17:00；週三夜間 17:30-19:30（預約制）</p>
+        <div class="location-actions">
+          <a class="loc-action" href="tel:039320920"><i class="ph ph-phone" aria-hidden="true"></i>03-9320920</a>
+          <a class="loc-action" href="https://www.google.com/maps/search/?api=1&query=%E5%AE%9C%E8%98%AD%E7%B8%A3%E5%AE%9C%E8%98%AD%E5%B8%82%E8%81%96%E5%BE%8C%E8%A1%97%20141%20%E8%99%9F" target="_blank" rel="noopener"><i class="ph ph-map-trifold" aria-hidden="true"></i>地圖</a>
+          <a class="loc-action" href="https://yilanatrc.com.tw" target="_blank" rel="noopener"><i class="ph ph-arrow-up-right" aria-hidden="true"></i>官方網站</a>
+        </div>
+      </div>
+    </article>
 <!-- /search:locationsGrid -->
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- News Section -->
-    <section class="section news-section" id="news">
+    <!-- News -->
+    <section class="section news-section" id="news" aria-labelledby="news-heading">
       <div class="container">
-        <div class="section-header reveal">
-          <h2 class="section-title">最新消息</h2>
+        <div class="section-head reveal">
+          <h2 class="section-title" id="news-heading">最新消息</h2>
           <p class="section-subtitle">掌握協會最新動態與活動資訊</p>
         </div>
-
-        <div class="news-grid" id="newsGrid">
-          <!-- News will be loaded dynamically -->
-        </div>
-
-        <div class="text-center mt-xl">
+        <div class="news-grid" id="newsGrid"></div>
+        <div class="section-foot">
           <a href="news.html" class="btn btn-secondary">查看更多消息</a>
         </div>
       </div>
@@ -549,109 +651,86 @@
 
 <!-- search:faq -->
 <section class="section" id="faq" aria-labelledby="faq-heading"><div class="container faq-list"><h2 id="faq-heading">常見問題與解答</h2>
-<article class="faq-item" id="faq-1"><h3>宜蘭縣有哪些長照服務可以申請？</h3><p>社團法人宜蘭縣長期照護及社會福祉推廣協會（長福會）提供三大核心服務：(1) 長者日間照顧服務，於冬山、蘇澳等地設有日照中心；(2) 失智社區服務據點（樂智據點），於礁溪、冬山、羅東、三星設有據點；(3) 宜蘭縣溪北輔具資源中心，提供輔具諮詢、評估、借用、維修等一站式服務。服務專線：03-958-1020。 資料來源：<a href="services.html">長福會服務說明</a>。</p></article>
-<article class="faq-item" id="faq-2"><h3>如何洽詢長福會的日間照顧服務？</h3><p>請撥打長福會服務專線 03-958-1020，說明長者的照顧需求與所在地，洽詢冬山八寶或蘇澳蘇西日照據點。實際收案、服務安排及費用請向據點確認。 資料來源：<a href="services.html">長福會服務說明</a>。</p></article>
+<article class="faq-item" id="faq-1"><h3>宜蘭縣有哪些長照服務可以申請？</h3><p>社團法人宜蘭縣長期照護及社會福祉推廣協會（長福會）提供三大核心服務：(1) 長者日間照顧服務，於冬山、蘇澳等地設有日照中心；(2) 失智社區服務據點（樂智據點），於礁溪、冬山、羅東、三星設有據點；(3) 宜蘭縣溪北輔具資源中心，提供輔具諮詢、評估、借用、維修等一站式服務。服務專線：<span class="nowrap">03-958-1020</span>。 資料來源：<a href="services.html">長福會服務說明</a>。</p></article>
+<article class="faq-item" id="faq-2"><h3>如何洽詢長福會的日間照顧服務？</h3><p>請撥打長福會服務專線 <span class="nowrap">03-958-1020</span>，說明長者的照顧需求與所在地，洽詢冬山八寶或蘇澳蘇西日照據點。實際收案、服務安排及費用請向據點確認。 資料來源：<a href="services.html">長福會服務說明</a>。</p></article>
 <article class="faq-item" id="faq-3"><h3>宜蘭哪裡有失智症照護據點？</h3><p>長福會於宜蘭縣礁溪、冬山、羅東及三星設有失智社區服務據點（樂智據點），提供認知功能促進活動、預防及延緩失能課程、共餐與社會參與活動、照顧者支持團體及照顧者訓練課程，服務對象為輕度失智長者及其家庭照顧者。 資料來源：<a href="services.html">長福會服務說明</a>。</p></article>
-<article class="faq-item" id="faq-4"><h3>如何申請宜蘭縣輔具借用服務？</h3><p>宜蘭縣溪北輔具資源中心提供輔具諮詢、評估、借用、維修及適配等服務。中心位於宜蘭縣宜蘭市聖後街141號，電話 03-9320920；服務時間為週一至週五 08:00-12:00、13:00-17:00，週三夜間 17:30-19:30 採預約制。辦理方式與最新公告請見中心官網。 資料來源：<a href="https://yilanatrc.com.tw/">宜蘭縣溪北輔具資源中心</a>。</p></article>
-<article class="faq-item" id="faq-5"><h3>長福會的聯絡方式和地址是什麼？</h3><p>社團法人宜蘭縣長期照護及社會福祉推廣協會（長福會）地址為宜蘭縣冬山鄉八寶路25號，電話03-958-1020，服務時間為週一至週五08:00-17:00。也可透過官網 www.changfu.me 的線上諮詢表單聯繫我們。 資料來源：<a href="contact.html">長福會聯絡資訊</a>。</p></article>
+<article class="faq-item" id="faq-4"><h3>如何申請宜蘭縣輔具借用服務？</h3><p>宜蘭縣溪北輔具資源中心提供輔具諮詢、評估、借用、維修及適配等服務。中心位於宜蘭縣宜蘭市聖後街141號，電話 <span class="nowrap">03-9320920</span>；服務時間為週一至週五 <span class="nowrap">08:00-12:00</span>、<span class="nowrap">13:00-17:00</span>，週三夜間 <span class="nowrap">17:30-19:30</span> 採預約制。辦理方式與最新公告請見中心官網。 資料來源：<a href="https://yilanatrc.com.tw/">宜蘭縣溪北輔具資源中心</a>。</p></article>
+<article class="faq-item" id="faq-5"><h3>長福會的聯絡方式和地址是什麼？</h3><p>社團法人宜蘭縣長期照護及社會福祉推廣協會（長福會）地址為宜蘭縣冬山鄉八寶路25號，電話<span class="nowrap">03-958-1020</span>，服務時間為週一至週五<span class="nowrap">08:00-17:00</span>。也可透過官網 www.changfu.me 的線上諮詢表單聯繫我們。 資料來源：<a href="contact.html">長福會聯絡資訊</a>。</p></article>
 </div></section>
 <!-- /search:faq -->
-    <!-- CTA Section -->
-    <section class="section cta-section" style="background: linear-gradient(135deg, #1e5d4d 0%, #2e7d6b 100%); text-align: center;">
-      <div class="container reveal">
-        <h2 class="cta-title">需要長照服務諮詢嗎？</h2>
-        <p class="cta-description">
-          無論您是需要日間照顧服務、失智照護資源，或是輔具借用需求，我們的專業團隊都能為您提供協助。
-        </p>
+
+    <!-- CTA -->
+    <section class="cta-section" aria-labelledby="cta-heading">
+      <svg class="cta-hills" viewBox="0 0 1440 140" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+        <circle cx="860" cy="74" r="50" fill="#EA9026"/>
+        <path fill="currentColor" d="M0 140V96C110 74 214 66 330 82C440 97 520 90 640 76C760 62 840 84 940 92C1050 101 1140 76 1250 70C1330 66 1390 74 1440 86V140Z"/>
+      </svg>
+      <div class="container cta-inner">
+        <div>
+          <h2 class="cta-title" id="cta-heading">需要長照服務諮詢嗎？</h2>
+          <p class="cta-description">無論您是需要日間照顧服務、失智照護資源，或是輔具借用需求，我們的專業團隊都能為您提供協助。</p>
+        </div>
         <div class="cta-actions">
-          <a href="contact.html" class="btn btn-white btn-lg">立即諮詢</a>
-          <a href="tel:+88639581020" class="btn btn-ghost btn-lg" aria-label="撥打服務專線 +886 3 958 1020"
-            ><i class="ph ph-phone" aria-hidden="true" style="margin-right: 8px;"></i> 撥打服務專線</a
-          >
+          <a href="contact.html" class="btn btn-primary btn-lg">立即諮詢</a>
+          <a href="tel:+88639581020" class="btn btn-on-night btn-lg" aria-label="撥打服務專線 +886 3 958 1020"><i class="ph ph-phone" aria-hidden="true"></i>03-958-1020</a>
         </div>
       </div>
     </section>
+  </main>
 
-    </main><!-- end #main-content -->
-
-    <!-- Footer -->
-    <footer class="footer" role="contentinfo">
-      <div class="container">
-        <div class="footer-grid">
-          <!-- Brand -->
-          <div class="footer-brand">
-            <div class="footer-logo">
-              <img src="assets/images/logo.png" alt="社團法人宜蘭縣長期照護及社會福祉推廣協會 Logo" class="footer-logo-img" loading="lazy" style="height: 40px; width: auto; margin-right: 10px;">
-              <span class="footer-logo-text">社團法人宜蘭縣長期照護及社會福祉推廣協會</span>
-            </div>
-            <p class="footer-description">
-              社團法人宜蘭縣長期照護及社會福祉推廣協會，致力於確保長照服務品質，保障照顧人員權益，推廣社會福祉與在地照顧。
-            </p>
-          </div>
-
-          <!-- Quick Links -->
-          <div>
-            <h4 class="footer-title">快速連結</h4>
-            <nav class="footer-links">
-              <a href="about.html" class="footer-link">關於我們</a>
-              <a href="services.html" class="footer-link">核心業務</a>
-              <a href="news.html" class="footer-link">最新消息</a>
-              <a href="courses.html" class="footer-link">課程訓練</a>
-              <a href="jobs.html" class="footer-link">招募徵才</a>
-            </nav>
-          </div>
-
-          <!-- Services -->
-          <div>
-            <h4 class="footer-title">服務項目</h4>
-            <nav class="footer-links">
-              <a href="services.html#elder-care" class="footer-link"
-                >長者照顧服務</a
-              >
-              <a href="services.html#dementia" class="footer-link"
-                >失智社區服務據點</a
-              >
-              <a href="services.html#assistive" class="footer-link"
-                >輔具資源服務</a
-              >
-            </nav>
-          </div>
-
-          <!-- Contact -->
-          <div>
-            <h4 class="footer-title">聯絡資訊</h4>
-            <div class="footer-contact">
-              <div class="footer-contact-item">
-                <span class="footer-contact-icon"><i class="ph ph-map-pin"></i></span>
-                <span>宜蘭縣冬山鄉八寶路 25 號</span>
-              </div>
-              <div class="footer-contact-item">
-                <span class="footer-contact-icon"><i class="ph ph-phone"></i></span>
-                <span>+886 3 958 1020</span>
-              </div>
-              <div class="footer-contact-item">
-                <span class="footer-contact-icon">✉️</span>
-                <span>info@yilan-ltc.org.tw</span>
-              </div>
-              <div class="footer-contact-item">
-                <span class="footer-contact-icon">🕐</span>
-                <span>週一至週五 08:00-17:00</span>
-              </div>
-            </div>
-          </div>
+  <!-- Footer -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="./" class="footer-logo" aria-label="長福會首頁">
+            <img src="assets/images/logo-mark.webp" width="121" height="132" alt="" loading="lazy">
+            <strong>長福會</strong>
+          </a>
+          <p class="footer-description">社團法人宜蘭縣長期照護及社會福祉推廣協會，致力於確保長照服務品質，保障照顧人員權益，推廣社會福祉與在地照顧。</p>
         </div>
 
-        <div class="footer-bottom">
-          <p class="footer-copyright">
-            © 2026 社團法人宜蘭縣長期照護及社會福祉推廣協會 版權所有
-          </p>
+        <nav aria-label="快速連結">
+          <h2 class="footer-title">快速連結</h2>
+          <div class="footer-links">
+            <a href="about.html" class="footer-link">關於我們</a>
+            <a href="services.html" class="footer-link">核心業務</a>
+            <a href="news.html" class="footer-link">最新消息</a>
+            <a href="courses.html" class="footer-link">課程訓練</a>
+            <a href="jobs.html" class="footer-link">招募徵才</a>
+          </div>
+        </nav>
+
+        <nav aria-label="服務項目">
+          <h2 class="footer-title">服務項目</h2>
+          <div class="footer-links">
+            <a href="services.html#elder-care" class="footer-link">長者照顧服務</a>
+            <a href="services.html#dementia" class="footer-link">失智社區服務據點</a>
+            <a href="services.html#assistive" class="footer-link">輔具資源服務</a>
+          </div>
+        </nav>
+
+        <div>
+          <h2 class="footer-title">聯絡資訊</h2>
+          <div class="footer-contact">
+            <div class="footer-contact-item"><i class="ph ph-map-pin" aria-hidden="true"></i><span>宜蘭縣冬山鄉八寶路 25 號</span></div>
+            <div class="footer-contact-item"><i class="ph ph-phone" aria-hidden="true"></i><a href="tel:+88639581020">+886 3 958 1020</a></div>
+            <div class="footer-contact-item"><i class="ph ph-envelope-simple" aria-hidden="true"></i><a href="mailto:info@yilan-ltc.org.tw">info@yilan-ltc.org.tw</a></div>
+            <div class="footer-contact-item"><i class="ph ph-clock" aria-hidden="true"></i><span>週一至週五 08:00-17:00</span></div>
+          </div>
         </div>
       </div>
-    </footer>
 
-    <!-- Scripts -->
-  <script src="js/config.js"></script>
-  <script src="js/api.js"></script>
-    <script src="js/main.js"></script>
-  </body>
+      <div class="footer-bottom">
+        <p class="footer-copyright">© 2026 社團法人宜蘭縣長期照護及社會福祉推廣協會 版權所有</p>
+      </div>
+    </div>
+    <div class="footer-wordmark" aria-hidden="true">長福會</div>
+  </footer>
+
+  <script src="js/config.js?v=2"></script>
+  <script src="js/api.js?v=2"></script>
+  <script src="js/main.js?v=2"></script>
+  <script src="js/ui.js?v=2"></script>
+</body>
 </html>

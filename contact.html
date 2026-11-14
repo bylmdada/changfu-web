@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F7F4EE">
+  <script>document.documentElement.classList.add("js");setTimeout(function(){document.documentElement.classList.add("is-ready")},1800)</script>
   <meta name="description" content="聯絡社團法人宜蘭縣長期照護及社會福祉推廣協會 - 電話 03-958-1020，地址宜蘭縣冬山鄉八寶路25號，週一至週五 08:00-17:00，長照服務諮詢。">
   <meta name="keywords" content="聯絡長照協會,宜蘭長照諮詢,長期照護電話,長照服務聯繫,冬山長照">
   <meta name="author" content="社團法人宜蘭縣長期照護及社會福祉推廣協會">
@@ -10,7 +12,7 @@
   <meta property="og:title" content="聯絡長福會｜宜蘭長照諮詢 03-958-1020、各據點地址電話" />
   <meta property="og:description" content="聯絡社團法人宜蘭縣長期照護及社會福祉推廣協會 - 電話 03-958-1020，週一至週五 08:00-17:00，長照服務諮詢。" />
   <meta property="og:url" content="https://www.changfu.me/contact.html" />
-  <meta property="og:image" content="https://www.changfu.me/assets/images/hero.png" />
+  <meta property="og:image" content="https://www.changfu.me/assets/images/og-share.png" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="zh_TW" />
   <meta property="og:site_name" content="社團法人宜蘭縣長期照護及社會福祉推廣協會" />
@@ -19,15 +21,16 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="聯絡長福會｜宜蘭長照諮詢 03-958-1020、各據點地址電話" />
   <meta name="twitter:description" content="聯絡社團法人宜蘭縣長期照護及社會福祉推廣協會 - 電話 03-958-1020，週一至週五 08:00-17:00，長照服務諮詢。" />
-  <meta name="twitter:image" content="https://www.changfu.me/assets/images/hero.png" />
+  <meta name="twitter:image" content="https://www.changfu.me/assets/images/og-share.png" />
   <title>聯絡長福會｜宜蘭長照諮詢 03-958-1020、各據點地址電話</title>
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet">  <link rel="stylesheet" href="css/style.css?v=2">
   <script defer src="https://unpkg.com/@phosphor-icons/web@2.1.2"></script>
-  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/favicon-192.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 
   <!-- Schema.org JSON-LD -->
   <script type="application/ld+json">
@@ -77,36 +80,50 @@
 
 </head>
 <body>
+  <a href="#main-content" class="skip-link">跳至主要內容</a>
+
   <!-- Header -->
-  <header class="header" id="header">
-    <div class="container">
-      <div class="header-inner">
-        <a href="./" class="logo">
-          <img src="assets/images/logo.png" alt="社團法人宜蘭縣長期照護及社會福祉推廣協會 Logo" class="logo-img" style="height: 50px; width: auto; margin-right: 10px;">
-          <div class="logo-text">
-            <span class="logo-title">社團法人宜蘭縣長期照護及社會福祉推廣協會</span>
-          </div>
-        </a>
-        
-        <nav class="nav-desktop">
-          <ul class="nav-list">
-            <li class="nav-item"><a href="./" class="nav-link">首頁</a></li>
-            <li class="nav-item"><a href="about.html" class="nav-link">關於我們</a></li>
-            <li class="nav-item"><a href="services.html" class="nav-link">核心業務</a></li>
-            <li class="nav-item"><a href="news.html" class="nav-link">最新消息</a></li>
-            <li class="nav-item"><a href="courses.html" class="nav-link">課程訓練</a></li>
-            <li class="nav-item"><a href="jobs.html" class="nav-link">招募徵才</a></li>
-            <li class="nav-item"><a href="contact.html" class="nav-link">聯絡我們</a></li>
-          </ul>
-        </nav>
-        
-        <button class="menu-toggle" id="menuToggle" aria-label="開啟選單">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
+  <header class="site-header" id="header" role="banner">
+    <div class="container header-inner">
+      <a href="./" class="brand" aria-label="長福會首頁">
+        <img class="brand-mark" src="assets/images/logo-mark.webp" width="121" height="132" alt="">
+        <span class="brand-text">
+          <span class="brand-name">長福會</span>
+          <span class="brand-full">社團法人宜蘭縣長期照護及社會福祉推廣協會</span>
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="主要導覽">
+        <ul class="nav-list">
+          <li class="nav-item"><a href="./" class="nav-link">首頁</a></li>
+          <li class="nav-item has-menu">
+            <a href="about.html" class="nav-link">關於我們</a>
+            <div class="nav-dropdown">
+              <a href="about.html" class="dropdown-link">協會簡介</a>
+              <a href="about.html#mission" class="dropdown-link">宗旨與願景</a>
+              <a href="about.html#organization" class="dropdown-link">組織架構</a>
+            </div>
+          </li>
+          <li class="nav-item has-menu">
+            <a href="services.html" class="nav-link">核心業務</a>
+            <div class="nav-dropdown">
+              <a href="services.html#elder-care" class="dropdown-link">長者照顧服務</a>
+              <a href="services.html#dementia" class="dropdown-link">失智社區服務據點</a>
+              <a href="services.html#assistive" class="dropdown-link">輔具資源服務</a>
+            </div>
+          </li>
+          <li class="nav-item"><a href="news.html" class="nav-link">最新消息</a></li>
+          <li class="nav-item"><a href="courses.html" class="nav-link">課程訓練</a></li>
+          <li class="nav-item"><a href="jobs.html" class="nav-link">招募徵才</a></li>
+          <li class="nav-item"><a href="contact.html" class="nav-link" aria-current="page">聯絡我們</a></li>
+        </ul>
+      </nav>
+
+      <a href="tel:+88639581020" class="btn btn-primary btn-call" aria-label="撥打服務專線 03-958-1020"><i class="ph ph-phone" aria-hidden="true"></i><span>03-958-1020</span></a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="navMobile"><span></span><span></span></button>
     </div>
-    
-    <nav class="nav-mobile" id="navMobile">
+
+    <nav class="nav-mobile" id="navMobile" aria-label="行動版導覽">
       <ul class="nav-list">
         <li><a href="./" class="nav-link">首頁</a></li>
         <li><a href="about.html" class="nav-link">關於我們</a></li>
@@ -114,403 +131,266 @@
         <li><a href="news.html" class="nav-link">最新消息</a></li>
         <li><a href="courses.html" class="nav-link">課程訓練</a></li>
         <li><a href="jobs.html" class="nav-link">招募徵才</a></li>
-        <li><a href="contact.html" class="nav-link">聯絡我們</a></li>
+        <li><a href="contact.html" class="nav-link" aria-current="page">聯絡我們</a></li>
       </ul>
+      <a href="tel:+88639581020" class="btn btn-primary btn-lg"><i class="ph ph-phone" aria-hidden="true"></i>撥打服務專線 03-958-1020</a>
     </nav>
   </header>
 
   <main id="main-content">
-  <!-- Page Header -->
-  <section class="hero hero-bg-image" style="padding-bottom: var(--spacing-2xl);">
-    <div class="container">
-      <div class="hero-content" style="max-width: 800px; margin: 0 auto;">
-        <nav style="font-size: var(--font-size-sm); color: var(--color-gray-500); margin-bottom: var(--spacing-md);">
-          <a href="./" style="color: var(--color-gray-500);">首頁</a> / 聯絡我們
-        </nav>
-        <h1 class="hero-title" style="font-size: var(--font-size-4xl);">聯絡我們</h1>
-        <p class="hero-description">有任何問題或需要諮詢？歡迎透過以下方式與我們聯繫</p>
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="page-hero-art" aria-hidden="true"></div>
+      <div class="container page-hero-inner">
+        <nav class="breadcrumb" aria-label="麵包屑"><a href="./">首頁</a><span aria-hidden="true">/</span><span aria-current="page">聯絡我們</span></nav>
+        <h1 class="page-title" id="page-title">聯絡我們</h1>
+        <p class="page-lead">有任何問題或需要諮詢？歡迎透過以下方式與我們聯繫</p>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Contact Section -->
-  <section class="section">
-    <div class="container">
-      <div class="contact-grid">
-        <!-- Contact Form -->
-        <div class="reveal">
-          <h2 style="margin-bottom: var(--spacing-lg);">線上諮詢</h2>
-          <div style="background: var(--color-white); padding: var(--spacing-xl); border-radius: var(--radius-lg); border: 1px solid var(--color-gray-200); box-shadow: var(--shadow-sm);">
-
-            <!-- Success Message -->
-            <div id="formSuccess" style="display:none; padding: var(--spacing-lg); background: #f0fdf4; border: 1px solid #86efac; border-radius: var(--radius-md); margin-bottom: var(--spacing-lg);">
-              <div style="display:flex; align-items:center; gap: var(--spacing-sm); color: #16a34a;">
-                <i class="ph ph-check-circle" style="font-size: 1.5rem;"></i>
-                <div>
-                  <strong>表單送出成功！</strong>
-                  <p style="margin:0; font-size: 0.875rem;">感謝您的諮詢，我們將於 1-2 個工作天內與您聯繫。</p>
-                </div>
+    <section class="section" aria-label="聯絡方式">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="reveal">
+            <h2>線上諮詢</h2>
+            <div class="form-card">
+              <div id="formSuccess" class="alert alert--success" role="status" hidden>
+                <i class="ph ph-check-circle" aria-hidden="true"></i>
+                <div><strong>表單已送出</strong><p>感謝您的諮詢，我們將於 1-2 個工作天內與您聯繫。</p></div>
               </div>
-            </div>
-
-            <!-- Error Message -->
-            <div id="formError" style="display:none; padding: var(--spacing-lg); background: #fef2f2; border: 1px solid #fca5a5; border-radius: var(--radius-md); margin-bottom: var(--spacing-lg);">
-              <div style="display:flex; align-items:center; gap: var(--spacing-sm); color: #dc2626;">
-                <i class="ph ph-warning-circle" style="font-size: 1.5rem;"></i>
-                <div>
-                  <strong>送出失敗</strong>
-                  <p style="margin:0; font-size: 0.875rem;">請稍後再試，或直接致電 +886 3 958 1020 與我們聯繫。</p>
-                </div>
+              <div id="formError" class="alert alert--error" role="alert" hidden>
+                <i class="ph ph-warning-circle" aria-hidden="true"></i>
+                <div><strong>送出失敗</strong><p>請稍後再試，或直接致電 <a href="tel:+88639581020">+886 3 958 1020</a> 與我們聯繫。</p></div>
               </div>
-            </div>
-
-            <form id="contactForm" novalidate>
-              <!-- Web3Forms Access Key (請至 https://web3forms.com 取得免費金鑰) -->
-              <input type="hidden" name="access_key" value="b47a75cd-7620-4207-a21b-bb25f142085e">
-              <input type="hidden" name="subject" value="長福協會官網線上諮詢">
-              <input type="hidden" name="from_name" value="長福協會官網">
-              <input type="checkbox" name="botcheck" style="display:none;">
-
-              <div style="display:grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-md);">
-                <div class="form-group">
-                  <label class="form-label" for="name">姓名 <span style="color:#dc2626;">*</span></label>
-                  <input type="text" id="name" name="name" class="form-input" placeholder="請輸入您的姓名" required>
+              <form id="contactForm" novalidate>
+                <!-- Web3Forms Access Key (請至 https://web3forms.com 取得免費金鑰) -->
+                <input type="hidden" name="access_key" value="b47a75cd-7620-4207-a21b-bb25f142085e">
+                <input type="hidden" name="subject" value="長福協會官網線上諮詢">
+                <input type="hidden" name="from_name" value="長福協會官網">
+                <input type="checkbox" name="botcheck" hidden>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label" for="name">姓名 <span class="req" aria-hidden="true">*</span></label>
+                    <input type="text" id="name" name="name" class="form-input" placeholder="請輸入您的姓名" autocomplete="name" required>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="phone">聯絡電話 <span class="req" aria-hidden="true">*</span></label>
+                    <input type="tel" id="phone" name="phone" class="form-input" placeholder="例：0912-345-678" autocomplete="tel" required>
+                  </div>
                 </div>
                 <div class="form-group">
-                  <label class="form-label" for="phone">聯絡電話 <span style="color:#dc2626;">*</span></label>
-                  <input type="tel" id="phone" name="phone" class="form-input" placeholder="例：0912-345-678" required>
+                  <label class="form-label" for="email">電子郵件</label>
+                  <input type="email" id="email" name="email" class="form-input" placeholder="example@mail.com" autocomplete="email">
                 </div>
-              </div>
-
-              <div class="form-group">
-                <label class="form-label" for="email">電子郵件</label>
-                <input type="email" id="email" name="email" class="form-input" placeholder="example@mail.com">
-              </div>
-
-              <div class="form-group">
-                <label class="form-label" for="topic">諮詢類別 <span style="color:#dc2626;">*</span></label>
-                <select id="topic" name="topic" class="form-select" required>
-                  <option value="" disabled selected>請選擇諮詢類別</option>
-                  <option value="長者照顧服務">長者照顧服務</option>
-                  <option value="失智社區服務">失智社區服務據點</option>
-                  <option value="輔具資源服務">輔具資源服務</option>
-                  <option value="課程訓練">課程訓練報名</option>
-                  <option value="招募徵才">招募徵才</option>
-                  <option value="其他">其他</option>
-                </select>
-              </div>
-
-              <div class="form-group">
-                <label class="form-label" for="message">諮詢內容 <span style="color:#dc2626;">*</span></label>
-                <textarea id="message" name="message" class="form-textarea" placeholder="請描述您的問題或需求，我們將盡快回覆..." style="min-height: 140px;" required></textarea>
-              </div>
-
-              <button type="submit" id="submitBtn" class="btn btn-primary btn-lg" style="width: 100%;">
-                <i class="ph ph-paper-plane-tilt" style="margin-right: 8px;"></i>
-                <span id="submitText">送出諮詢</span>
-              </button>
-
-              <p style="margin-top: var(--spacing-md); font-size: 0.75rem; color: var(--color-gray-500); text-align: center;">
-                送出表單即代表您同意我們依據相關法規處理您的個人資料
-              </p>
-            </form>
-          </div>
-        </div>
-        
-        <!-- Contact Info -->
-        <div class="reveal">
-          <h2 style="margin-bottom: var(--spacing-lg);">聯絡資訊</h2>
-          <div class="contact-info-card">
-            <div class="contact-info-item">
-              <div class="contact-info-icon"><i class="ph ph-map-pin"></i></div>
-              <div class="contact-info-content">
-                <h4>協會地址</h4>
-                <p>宜蘭縣冬山鄉八寶路 25 號</p>
-              </div>
-            </div>
-            
-            <div class="contact-info-item">
-              <div class="contact-info-icon"><i class="ph ph-phone"></i></div>
-              <div class="contact-info-content">
-                <h4>服務電話</h4>
-                <p>+886 3 958 1020</p>
-              </div>
-            </div>
-            
-            <div class="contact-info-item">
-              <div class="contact-info-icon"><i class="ph ph-printer"></i></div>
-              <div class="contact-info-content">
-                <h4>傳真號碼</h4>
-                <p>+886 3 958 1020</p>
-              </div>
-            </div>
-            
-            <div class="contact-info-item">
-              <div class="contact-info-icon"><i class="ph ph-envelope"></i></div>
-              <div class="contact-info-content">
-                <h4>電子郵件</h4>
-                <p>info@yilan-ltc.org.tw</p>
-              </div>
-            </div>
-            
-            <div class="contact-info-item">
-              <div class="contact-info-icon"><i class="ph ph-clock"></i></div>
-              <div class="contact-info-content">
-                <h4>服務時間</h4>
-                <p>週一至週五 08:00 - 17:00</p>
-                <p style="color: var(--color-gray-500); font-size: var(--font-size-xs);">國定假日休息</p>
-              </div>
+                <div class="form-group">
+                  <label class="form-label" for="topic">諮詢類別 <span class="req" aria-hidden="true">*</span></label>
+                  <select id="topic" name="topic" class="form-select" required>
+                    <option value="" disabled selected>請選擇諮詢類別</option>
+                    <option value="長者照顧服務">長者照顧服務</option>
+                    <option value="失智社區服務">失智社區服務據點</option>
+                    <option value="輔具資源服務">輔具資源服務</option>
+                    <option value="課程訓練">課程訓練報名</option>
+                    <option value="招募徵才">招募徵才</option>
+                    <option value="其他">其他</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="message">諮詢內容 <span class="req" aria-hidden="true">*</span></label>
+                  <textarea id="message" name="message" class="form-textarea" placeholder="請描述您的問題或需求，我們將盡快回覆" required></textarea>
+                </div>
+                <button type="submit" id="submitBtn" class="btn btn-primary btn-lg"><i class="ph ph-paper-plane-tilt" aria-hidden="true"></i><span id="submitText">送出諮詢</span></button>
+                <p class="form-note">送出表單即代表您同意我們依據相關法規處理您的個人資料</p>
+              </form>
             </div>
           </div>
-          
-          <!-- Quick Links -->
-          <div style="margin-top: var(--spacing-xl);">
-            <h3 style="margin-bottom: var(--spacing-md);">服務據點</h3>
-            <div style="display: flex; flex-direction: column; gap: var(--spacing-sm);">
-              <a href="services.html#elder-care" class="btn" style="background: var(--color-gray-100); color: var(--color-gray-800); text-align: left; justify-content: flex-start;">
-                <i class="ph ph-house" style="margin-right: 8px;"></i> 長照機構據點
-              </a>
-              <a href="services.html#dementia" class="btn" style="background: var(--color-gray-100); color: var(--color-gray-800); text-align: left; justify-content: flex-start;">
-                <i class="ph ph-brain" style="margin-right: 8px;"></i> 失智樂智據點
-              </a>
-              <a href="services.html#assistive" class="btn" style="background: var(--color-gray-100); color: var(--color-gray-800); text-align: left; justify-content: flex-start;">
-                <i class="ph ph-wheelchair" style="margin-right: 8px;"></i> 溪北輔具資源中心
-              </a>
+
+          <div class="reveal">
+            <h2>聯絡資訊</h2>
+            <div class="contact-info-card">
+              <div class="contact-info-item"><span class="icon-disc"><i class="ph ph-map-pin" aria-hidden="true"></i></span><div><h3>協會地址</h3><p>宜蘭縣冬山鄉八寶路 25 號</p></div></div>
+              <div class="contact-info-item"><span class="icon-disc"><i class="ph ph-phone" aria-hidden="true"></i></span><div><h3>服務電話</h3><p><a href="tel:+88639581020">+886 3 958 1020</a></p></div></div>
+              <div class="contact-info-item"><span class="icon-disc"><i class="ph ph-printer" aria-hidden="true"></i></span><div><h3>傳真號碼</h3><p>+886 3 958 1020</p></div></div>
+              <div class="contact-info-item"><span class="icon-disc"><i class="ph ph-envelope-simple" aria-hidden="true"></i></span><div><h3>電子郵件</h3><p><a href="mailto:info@yilan-ltc.org.tw">info@yilan-ltc.org.tw</a></p></div></div>
+              <div class="contact-info-item"><span class="icon-disc"><i class="ph ph-clock" aria-hidden="true"></i></span><div><h3>服務時間</h3><p>週一至週五 08:00 - 17:00</p><p>國定假日休息</p></div></div>
+            </div>
+            <div class="quick-links">
+              <h3>服務據點</h3>
+              <a href="services.html#elder-care" class="btn btn-secondary"><i class="ph ph-house" aria-hidden="true"></i>長照機構據點</a>
+              <a href="services.html#dementia" class="btn btn-secondary"><i class="ph ph-brain" aria-hidden="true"></i>失智樂智據點</a>
+              <a href="services.html#assistive" class="btn btn-secondary"><i class="ph ph-wheelchair" aria-hidden="true"></i>溪北輔具資源中心</a>
             </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Service Locations List -->
-  <section class="section bg-gray" id="locations">
-    <div class="container">
-      <h2 class="section-title text-center reveal">各服務據點資訊</h2>
-      <div class="filter-group reveal" style="margin-bottom: var(--spacing-xl);">
-        <button class="filter-btn active" data-filter="all">全部據點</button>
-        <button class="filter-btn" data-filter="長照機構">長照機構</button>
-        <button class="filter-btn" data-filter="樂智據點">樂智據點</button>
-      </div>
-      <div class="locations-grid" id="locationsGrid">
+    <section class="section section--wash" id="locations" aria-labelledby="locations-heading">
+      <div class="container">
+        <div class="section-head reveal"><h2 class="section-title" id="locations-heading">各服務據點資訊</h2></div>
+        <div class="finder-bar" role="group" aria-label="依類型篩選據點">
+          <button class="chip active" type="button" data-filter="all" aria-pressed="true">全部據點</button>
+          <button class="chip" type="button" data-filter="長照機構" aria-pressed="false">長照機構</button>
+          <button class="chip" type="button" data-filter="樂智據點" aria-pressed="false">樂智據點</button>
+          <button class="chip" type="button" data-filter="輔具中心" aria-pressed="false">輔具中心</button>
+        </div>
+        <div class="location-list location-list--grid" id="locationsGrid">
 <!-- search:locationsGrid -->
-<div class="location-card reveal ">
-        <div class="location-image">
-          <img src="assets/images/locations/babao.png" alt="八寶社區長照機構" loading="lazy">
-          <div class="location-tag">長照機構</div>
-        </div>
-        <div class="location-content">
-          <div class="location-icon"><i class="ph ph-house"></i></div>
-          <h3 class="location-title">八寶社區長照機構</h3>
-          <div class="location-info">
-            <p><span>📍</span> 冬山 | 台灣宜蘭縣冬山鄉八寶路 25 號</p>
-            <p><span>📞</span> +886 3 958 1020</p>
-          </div>
-          <a href="contact.html" class="location-link">聯絡我們 →</a>
-        </div>
-      </div>
+<article class="location-card reveal" data-id="babao" data-type="長照機構" data-town="冬山">
+      <img class="location-thumb" src="assets/images/locations/babao-sm.webp" alt="八寶社區長照機構" width="480" height="480" loading="lazy">
+      <div class="location-body">
+        <p class="location-type"><i class="ph ph-house" aria-hidden="true"></i>長照機構</p>
+        <h3 class="location-title">八寶社區長照機構</h3>
+        <p class="location-address"><span class="loc-town">冬山</span><span class="loc-addr">台灣宜蘭縣冬山鄉八寶路 25 號</span></p>
+        <p class="location-hours"><i class="ph ph-clock" aria-hidden="true"></i>週一至週五 08:00-17:00</p>
+        <div class="location-actions">
+          <a class="loc-action" href="tel:+88639581020"><i class="ph ph-phone" aria-hidden="true"></i>+886 3 958 1020</a>
+          <a class="loc-action" href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E7%81%A3%E5%AE%9C%E8%98%AD%E7%B8%A3%E5%86%AC%E5%B1%B1%E9%84%89%E5%85%AB%E5%AF%B6%E8%B7%AF%2025%20%E8%99%9F" target="_blank" rel="noopener"><i class="ph ph-map-trifold" aria-hidden="true"></i>地圖</a>
 
-      <div class="location-card reveal ">
-        <div class="location-image">
-          <img src="assets/images/locations/suxi.png" alt="蘇西社區長照機構" loading="lazy">
-          <div class="location-tag">長照機構</div>
-        </div>
-        <div class="location-content">
-          <div class="location-icon"><i class="ph ph-house"></i></div>
-          <h3 class="location-title">蘇西社區長照機構</h3>
-          <div class="location-info">
-            <p><span>📍</span> 蘇澳 | 宜蘭縣蘇澳鎮志成路 62 號 2F</p>
-            <p><span>📞</span> +886 3 958 1020</p>
-          </div>
-          <a href="contact.html" class="location-link">聯絡我們 →</a>
         </div>
       </div>
+    </article>
+    <article class="location-card reveal" data-id="suxi" data-type="長照機構" data-town="蘇澳">
+      <img class="location-thumb" src="assets/images/locations/suxi-sm.webp" alt="蘇西社區長照機構" width="480" height="480" loading="lazy">
+      <div class="location-body">
+        <p class="location-type"><i class="ph ph-house" aria-hidden="true"></i>長照機構</p>
+        <h3 class="location-title">蘇西社區長照機構</h3>
+        <p class="location-address"><span class="loc-town">蘇澳</span><span class="loc-addr">宜蘭縣蘇澳鎮志成路 62 號 2F</span></p>
+        <p class="location-hours"><i class="ph ph-clock" aria-hidden="true"></i>週一至週五 08:00-17:00</p>
+        <div class="location-actions">
+          <a class="loc-action" href="tel:+88639581020"><i class="ph ph-phone" aria-hidden="true"></i>+886 3 958 1020</a>
+          <a class="loc-action" href="https://www.google.com/maps/search/?api=1&query=%E5%AE%9C%E8%98%AD%E7%B8%A3%E8%98%87%E6%BE%B3%E9%8E%AE%E5%BF%97%E6%88%90%E8%B7%AF%2062%20%E8%99%9F%202F" target="_blank" rel="noopener"><i class="ph ph-map-trifold" aria-hidden="true"></i>地圖</a>
 
-      <div class="location-card reveal dementia">
-        <div class="location-image">
-          <img src="assets/images/locations/jiaoxi.png" alt="礁溪樂智據點" loading="lazy">
-          <div class="location-tag">樂智據點</div>
-        </div>
-        <div class="location-content">
-          <div class="location-icon"><i class="ph ph-brain"></i></div>
-          <h3 class="location-title">礁溪樂智據點</h3>
-          <div class="location-info">
-            <p><span>📍</span> 礁溪 | 宜蘭縣礁溪鄉礁溪路三段 19 號</p>
-            <p><span>📞</span> 0958-595903</p>
-          </div>
-          <a href="contact.html" class="location-link">聯絡我們 →</a>
         </div>
       </div>
+    </article>
+    <article class="location-card reveal" data-id="jiaoxi-dementia" data-type="樂智據點" data-town="礁溪">
+      <img class="location-thumb" src="assets/images/locations/jiaoxi-sm.webp" alt="礁溪樂智據點" width="480" height="480" loading="lazy">
+      <div class="location-body">
+        <p class="location-type"><i class="ph ph-brain" aria-hidden="true"></i>樂智據點</p>
+        <h3 class="location-title">礁溪樂智據點</h3>
+        <p class="location-address"><span class="loc-town">礁溪</span><span class="loc-addr">宜蘭縣礁溪鄉礁溪路三段 19 號</span></p>
+        <p class="location-hours"><i class="ph ph-clock" aria-hidden="true"></i>請洽詢</p>
+        <div class="location-actions">
+          <a class="loc-action" href="tel:0958595903"><i class="ph ph-phone" aria-hidden="true"></i>0958-595903</a>
+          <a class="loc-action" href="https://www.google.com/maps/search/?api=1&query=%E5%AE%9C%E8%98%AD%E7%B8%A3%E7%A4%81%E6%BA%AA%E9%84%89%E7%A4%81%E6%BA%AA%E8%B7%AF%E4%B8%89%E6%AE%B5%2019%20%E8%99%9F" target="_blank" rel="noopener"><i class="ph ph-map-trifold" aria-hidden="true"></i>地圖</a>
 
-      <div class="location-card reveal dementia">
-        <div class="location-image">
-          <img src="assets/images/locations/dongshan.png" alt="冬山樂智據點" loading="lazy">
-          <div class="location-tag">樂智據點</div>
-        </div>
-        <div class="location-content">
-          <div class="location-icon"><i class="ph ph-brain"></i></div>
-          <h3 class="location-title">冬山樂智據點</h3>
-          <div class="location-info">
-            <p><span>📍</span> 冬山 | 宜蘭縣冬山鄉照安路 56 號</p>
-            <p><span>📞</span> 0958-595903</p>
-          </div>
-          <a href="contact.html" class="location-link">聯絡我們 →</a>
         </div>
       </div>
+    </article>
+    <article class="location-card reveal" data-id="dongshan-dementia" data-type="樂智據點" data-town="冬山">
+      <img class="location-thumb" src="assets/images/locations/dongshan-sm.webp" alt="冬山樂智據點" width="480" height="480" loading="lazy">
+      <div class="location-body">
+        <p class="location-type"><i class="ph ph-brain" aria-hidden="true"></i>樂智據點</p>
+        <h3 class="location-title">冬山樂智據點</h3>
+        <p class="location-address"><span class="loc-town">冬山</span><span class="loc-addr">宜蘭縣冬山鄉照安路 56 號</span></p>
+        <p class="location-hours"><i class="ph ph-clock" aria-hidden="true"></i>請洽詢</p>
+        <div class="location-actions">
+          <a class="loc-action" href="tel:0958595903"><i class="ph ph-phone" aria-hidden="true"></i>0958-595903</a>
+          <a class="loc-action" href="https://www.google.com/maps/search/?api=1&query=%E5%AE%9C%E8%98%AD%E7%B8%A3%E5%86%AC%E5%B1%B1%E9%84%89%E7%85%A7%E5%AE%89%E8%B7%AF%2056%20%E8%99%9F" target="_blank" rel="noopener"><i class="ph ph-map-trifold" aria-hidden="true"></i>地圖</a>
 
-      <div class="location-card reveal dementia">
-        <div class="location-image">
-          <img src="assets/images/locations/luodong.png" alt="羅東樂智據點" loading="lazy">
-          <div class="location-tag">樂智據點</div>
-        </div>
-        <div class="location-content">
-          <div class="location-icon"><i class="ph ph-brain"></i></div>
-          <h3 class="location-title">羅東樂智據點</h3>
-          <div class="location-info">
-            <p><span>📍</span> 羅東 | 宜蘭縣羅東鎮光榮路 83 號</p>
-            <p><span>📞</span> 03-9550044</p>
-          </div>
-          <a href="contact.html" class="location-link">聯絡我們 →</a>
         </div>
       </div>
+    </article>
+    <article class="location-card reveal" data-id="luodong-dementia" data-type="樂智據點" data-town="羅東">
+      <img class="location-thumb" src="assets/images/locations/luodong-sm.webp" alt="羅東樂智據點" width="480" height="480" loading="lazy">
+      <div class="location-body">
+        <p class="location-type"><i class="ph ph-brain" aria-hidden="true"></i>樂智據點</p>
+        <h3 class="location-title">羅東樂智據點</h3>
+        <p class="location-address"><span class="loc-town">羅東</span><span class="loc-addr">宜蘭縣羅東鎮光榮路 83 號</span></p>
+        <p class="location-hours"><i class="ph ph-clock" aria-hidden="true"></i>請洽詢</p>
+        <div class="location-actions">
+          <a class="loc-action" href="tel:039550044"><i class="ph ph-phone" aria-hidden="true"></i>03-9550044</a>
+          <a class="loc-action" href="https://www.google.com/maps/search/?api=1&query=%E5%AE%9C%E8%98%AD%E7%B8%A3%E7%BE%85%E6%9D%B1%E9%8E%AE%E5%85%89%E6%A6%AE%E8%B7%AF%2083%20%E8%99%9F" target="_blank" rel="noopener"><i class="ph ph-map-trifold" aria-hidden="true"></i>地圖</a>
 
-      <div class="location-card reveal dementia">
-        <div class="location-image">
-          <img src="assets/images/locations/sanxing.png" alt="三星樂智據點" loading="lazy">
-          <div class="location-tag">樂智據點</div>
-        </div>
-        <div class="location-content">
-          <div class="location-icon"><i class="ph ph-brain"></i></div>
-          <h3 class="location-title">三星樂智據點</h3>
-          <div class="location-info">
-            <p><span>📍</span> 三星 | 宜蘭縣三星鄉三星路一段 548 號</p>
-            <p><span>📞</span> 0958-595903</p>
-          </div>
-          <a href="contact.html" class="location-link">聯絡我們 →</a>
         </div>
       </div>
+    </article>
+    <article class="location-card reveal" data-id="sanxing-dementia" data-type="樂智據點" data-town="三星">
+      <img class="location-thumb" src="assets/images/locations/sanxing-sm.webp" alt="三星樂智據點" width="480" height="480" loading="lazy">
+      <div class="location-body">
+        <p class="location-type"><i class="ph ph-brain" aria-hidden="true"></i>樂智據點</p>
+        <h3 class="location-title">三星樂智據點</h3>
+        <p class="location-address"><span class="loc-town">三星</span><span class="loc-addr">宜蘭縣三星鄉三星路一段 548 號</span></p>
+        <p class="location-hours"><i class="ph ph-clock" aria-hidden="true"></i>請洽詢</p>
+        <div class="location-actions">
+          <a class="loc-action" href="tel:0958595903"><i class="ph ph-phone" aria-hidden="true"></i>0958-595903</a>
+          <a class="loc-action" href="https://www.google.com/maps/search/?api=1&query=%E5%AE%9C%E8%98%AD%E7%B8%A3%E4%B8%89%E6%98%9F%E9%84%89%E4%B8%89%E6%98%9F%E8%B7%AF%E4%B8%80%E6%AE%B5%20548%20%E8%99%9F" target="_blank" rel="noopener"><i class="ph ph-map-trifold" aria-hidden="true"></i>地圖</a>
 
-      <div class="location-card reveal assistive">
-        <div class="location-image">
-          <img src="assets/images/locations/atrc.png" alt="宜蘭縣溪北輔具資源中心" loading="lazy">
-          <div class="location-tag">輔具中心</div>
-        </div>
-        <div class="location-content">
-          <div class="location-icon"><i class="ph ph-wheelchair"></i></div>
-          <h3 class="location-title">宜蘭縣溪北輔具資源中心</h3>
-          <div class="location-info">
-            <p><span>📍</span> 宜蘭市 | 宜蘭縣宜蘭市聖後街 141 號</p>
-            <p><span>📞</span> 03-9320920</p>
-          </div>
-          <a href="https://yilanatrc.com.tw" target="_blank" class="location-link">前往網站 →</a>
         </div>
       </div>
+    </article>
+    <article class="location-card reveal" data-id="atrc" data-type="輔具中心" data-town="宜蘭市">
+      <img class="location-thumb" src="assets/images/locations/atrc-sm.webp" alt="宜蘭縣溪北輔具資源中心" width="480" height="480" loading="lazy">
+      <div class="location-body">
+        <p class="location-type"><i class="ph ph-wheelchair" aria-hidden="true"></i>輔具中心</p>
+        <h3 class="location-title">宜蘭縣溪北輔具資源中心</h3>
+        <p class="location-address"><span class="loc-town">宜蘭市</span><span class="loc-addr">宜蘭縣宜蘭市聖後街 141 號</span></p>
+        <p class="location-hours"><i class="ph ph-clock" aria-hidden="true"></i>週一至週五 08:00-12:00、13:00-17:00；週三夜間 17:30-19:30（預約制）</p>
+        <div class="location-actions">
+          <a class="loc-action" href="tel:039320920"><i class="ph ph-phone" aria-hidden="true"></i>03-9320920</a>
+          <a class="loc-action" href="https://www.google.com/maps/search/?api=1&query=%E5%AE%9C%E8%98%AD%E7%B8%A3%E5%AE%9C%E8%98%AD%E5%B8%82%E8%81%96%E5%BE%8C%E8%A1%97%20141%20%E8%99%9F" target="_blank" rel="noopener"><i class="ph ph-map-trifold" aria-hidden="true"></i>地圖</a>
+          <a class="loc-action" href="https://yilanatrc.com.tw" target="_blank" rel="noopener"><i class="ph ph-arrow-up-right" aria-hidden="true"></i>官方網站</a>
+        </div>
+      </div>
+    </article>
 <!-- /search:locationsGrid -->
+        </div>
       </div>
-    </div>
-  </section>
-
+    </section>
   </main>
+
   <!-- Footer -->
-  <footer class="footer">
+  <footer class="site-footer" role="contentinfo">
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <div class="footer-logo">
-            <img src="assets/images/logo.png" alt="社團法人宜蘭縣長期照護及社會福祉推廣協會 Logo" class="footer-logo-img" loading="lazy" style="height: 40px; width: auto; margin-right: 10px;">
-            <span class="footer-logo-text">社團法人宜蘭縣長期照護及社會福祉推廣協會</span>
-          </div>
-          <p class="footer-description">社團法人宜蘭縣長期照護及社會福祉推廣協會</p>
+          <a href="./" class="footer-logo" aria-label="長福會首頁">
+            <img src="assets/images/logo-mark.webp" width="121" height="132" alt="" loading="lazy">
+            <strong>長福會</strong>
+          </a>
+          <p class="footer-description">社團法人宜蘭縣長期照護及社會福祉推廣協會，致力於確保長照服務品質，保障照顧人員權益，推廣社會福祉與在地照顧。</p>
         </div>
-        <div>
-          <h4 class="footer-title">快速連結</h4>
-          <nav class="footer-links">
+
+        <nav aria-label="快速連結">
+          <h2 class="footer-title">快速連結</h2>
+          <div class="footer-links">
             <a href="about.html" class="footer-link">關於我們</a>
             <a href="services.html" class="footer-link">核心業務</a>
             <a href="news.html" class="footer-link">最新消息</a>
-            <a href="contact.html" class="footer-link">聯絡我們</a>
-          </nav>
-        </div>
-        <div>
-          <h4 class="footer-title">服務項目</h4>
-          <nav class="footer-links">
+            <a href="courses.html" class="footer-link">課程訓練</a>
+            <a href="jobs.html" class="footer-link">招募徵才</a>
+          </div>
+        </nav>
+
+        <nav aria-label="服務項目">
+          <h2 class="footer-title">服務項目</h2>
+          <div class="footer-links">
             <a href="services.html#elder-care" class="footer-link">長者照顧服務</a>
             <a href="services.html#dementia" class="footer-link">失智社區服務據點</a>
             <a href="services.html#assistive" class="footer-link">輔具資源服務</a>
-          </nav>
-        </div>
+          </div>
+        </nav>
+
         <div>
-          <h4 class="footer-title">聯絡資訊</h4>
+          <h2 class="footer-title">聯絡資訊</h2>
           <div class="footer-contact">
-            <div class="footer-contact-item">
-              <span class="footer-contact-icon">📍</span>
-              <span>宜蘭縣冬山鄉八寶路 25 號</span>
-            </div>
-            <div class="footer-contact-item">
-              <span class="footer-contact-icon">📞</span>
-              <span>+886 3 958 1020</span>
-            </div>
+            <div class="footer-contact-item"><i class="ph ph-map-pin" aria-hidden="true"></i><span>宜蘭縣冬山鄉八寶路 25 號</span></div>
+            <div class="footer-contact-item"><i class="ph ph-phone" aria-hidden="true"></i><a href="tel:+88639581020">+886 3 958 1020</a></div>
+            <div class="footer-contact-item"><i class="ph ph-envelope-simple" aria-hidden="true"></i><a href="mailto:info@yilan-ltc.org.tw">info@yilan-ltc.org.tw</a></div>
+            <div class="footer-contact-item"><i class="ph ph-clock" aria-hidden="true"></i><span>週一至週五 08:00-17:00</span></div>
           </div>
         </div>
       </div>
+
       <div class="footer-bottom">
         <p class="footer-copyright">© 2026 社團法人宜蘭縣長期照護及社會福祉推廣協會 版權所有</p>
       </div>
     </div>
+    <div class="footer-wordmark" aria-hidden="true">長福會</div>
   </footer>
 
-  <script src="js/config.js"></script>
-  <script src="js/api.js"></script>
-  <script src="js/main.js"></script>
-  <script>
-    const form = document.getElementById('contactForm');
-    const submitBtn = document.getElementById('submitBtn');
-    const submitText = document.getElementById('submitText');
-    const successMsg = document.getElementById('formSuccess');
-    const errorMsg = document.getElementById('formError');
-
-    form.addEventListener('submit', async function(e) {
-      e.preventDefault();
-
-      // Basic validation
-      const required = form.querySelectorAll('[required]');
-      let valid = true;
-      required.forEach(el => {
-        el.style.borderColor = '';
-        if (!el.value.trim()) {
-          el.style.borderColor = '#dc2626';
-          valid = false;
-        }
-      });
-      if (!valid) return;
-
-      submitBtn.disabled = true;
-      submitText.textContent = '送出中...';
-      successMsg.style.display = 'none';
-      errorMsg.style.display = 'none';
-
-      try {
-        const data = new FormData(form);
-        const res = await fetch('https://api.web3forms.com/submit', {
-          method: 'POST',
-          body: data
-        });
-        const json = await res.json();
-
-        if (json.success) {
-          form.reset();
-          successMsg.style.display = 'block';
-          successMsg.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        } else {
-          errorMsg.style.display = 'block';
-        }
-      } catch {
-        errorMsg.style.display = 'block';
-      } finally {
-        submitBtn.disabled = false;
-        submitText.textContent = '送出諮詢';
-      }
-    });
-  </script>
+  <script src="js/config.js?v=2"></script>
+  <script src="js/api.js?v=2"></script>
+  <script src="js/main.js?v=2"></script>
+  <script src="js/ui.js?v=2"></script>
 </body>
 </html>

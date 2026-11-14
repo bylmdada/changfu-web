@@ -8,6 +8,8 @@ const check = process.argv.includes('--check');
 const data = JSON.parse(fs.readFileSync('data/site-data.json', 'utf8'));
 const base = 'https://www.changfu.me/';
 const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// 電話與時段不要在連字號處斷行（只加 span，文字內容不變）
+const keepTogether = text => text.replace(/\d{2}:\d{2}-\d{2}:\d{2}|\d{2,4}-\d{3,}(?:-\d{3,4})?/g, m => `<span class="nowrap">${m}</span>`);
 const grids = Object.fromEntries(['servicesGrid', 'locationsGrid', 'elderCareLocations', 'dementiaLocations'].map(id => [id, {innerHTML: ''}]));
 const context = vm.createContext({window: {}, console, document: {querySelectorAll: () => [], addEventListener() {}, getElementById: id => grids[id]}});
 vm.runInContext(fs.readFileSync('js/main.js', 'utf8'), context);
@@ -44,7 +46,7 @@ for (const file of ['index.html', 'services.html', 'about.html', 'contact.html']
         : q.name.includes('組織') ? ['about.html', '長福會協會簡介']
         : q.name.includes('聯絡') ? ['contact.html', '長福會聯絡資訊'] : ['services.html', '長福會服務說明'];
       allFaqs.push(`### ${q.name}\n\n${q.acceptedAnswer.text}\n\n來源：[${source[1]}](${new URL(source[0], base)})；[原文問答](${base}${file === 'index.html' ? '' : file}#faq-${i + 1})`);
-      return `<article class="faq-item" id="faq-${i + 1}"><h3>${escape(q.name)}</h3><p>${escape(q.acceptedAnswer.text)} 資料來源：<a href="${source[0]}">${source[1]}</a>。</p></article>`;
+      return `<article class="faq-item" id="faq-${i + 1}"><h3>${escape(q.name)}</h3><p>${keepTogether(escape(q.acceptedAnswer.text))} 資料來源：<a href="${source[0]}">${source[1]}</a>。</p></article>`;
     }).join('\n');
     html = block(html, 'faq', `<section class="section" id="faq" aria-labelledby="faq-heading"><div class="container faq-list"><h2 id="faq-heading">常見問題與解答</h2>\n${items}\n</div></section>`, file === 'index.html' ? '    <!-- CTA Section -->' : '  <!-- CTA -->');
   }

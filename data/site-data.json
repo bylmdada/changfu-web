@@ -51,7 +51,7 @@
         "交通接送"
       ],
       "displayOrder": 1,
-      "image": "assets/images/services/elder-care.png",
+      "image": "assets/images/services/elder-care.webp",
       "status": "published"
     },
     {
@@ -72,7 +72,7 @@
         "照顧者訓練課程"
       ],
       "displayOrder": 2,
-      "image": "assets/images/services/dementia.png",
+      "image": "assets/images/services/dementia.webp",
       "status": "published"
     },
     {
@@ -98,7 +98,7 @@
         "居家無障礙環境評估"
       ],
       "displayOrder": 3,
-      "image": "assets/images/services/assistive.png",
+      "image": "assets/images/locations/atrc.webp",
       "status": "published"
     }
   ],
@@ -124,7 +124,7 @@
         "交通接送"
       ],
       "images": [
-        "assets/images/locations/babao.png"
+        "assets/images/locations/babao.webp"
       ],
       "status": "published",
       "displayOrder": 1
@@ -148,7 +148,7 @@
         "日間照顧"
       ],
       "images": [
-        "assets/images/locations/suxi.png"
+        "assets/images/locations/suxi.webp"
       ],
       "status": "published",
       "displayOrder": 2
@@ -174,7 +174,7 @@
         "照顧者支持"
       ],
       "images": [
-        "assets/images/locations/jiaoxi.png"
+        "assets/images/locations/jiaoxi.webp"
       ],
       "status": "published",
       "displayOrder": 1
@@ -200,7 +200,7 @@
         "照顧者支持"
       ],
       "images": [
-        "assets/images/locations/dongshan.png"
+        "assets/images/locations/dongshan.webp"
       ],
       "status": "published",
       "displayOrder": 2
@@ -226,7 +226,7 @@
         "照顧者支持"
       ],
       "images": [
-        "assets/images/locations/luodong.png"
+        "assets/images/locations/luodong.webp"
       ],
       "status": "published",
       "displayOrder": 3
@@ -252,7 +252,7 @@
         "照顧者支持"
       ],
       "images": [
-        "assets/images/locations/sanxing.png"
+        "assets/images/locations/sanxing.webp"
       ],
       "status": "published",
       "displayOrder": 4
@@ -278,7 +278,7 @@
         "居家無障礙評估"
       ],
       "images": [
-        "assets/images/locations/atrc.png"
+        "assets/images/locations/atrc.webp"
       ],
       "externalLink": "https://yilanatrc.com.tw",
       "status": "published",
@@ -293,7 +293,7 @@
       "category": "公告",
       "summary": "社團法人宜蘭縣長期照護及社會福祉推廣協會官方網站正式上線，歡迎各界蒞臨指教。",
       "content": "<p>社團法人宜蘭縣長期照護及社會福祉推廣協會官方網站正式上線！</p><p>本會致力於提供優質的長期照顧服務，包含長者照顧服務、失智社區服務據點及輔具資源服務，歡迎有需求的民眾與家庭與我們聯繫。</p>",
-      "coverImage": "assets/images/news/opening.png",
+      "coverImage": "assets/images/news/opening.webp",
       "isPinned": true,
       "publishDate": "2026-02-10",
       "status": "published",
