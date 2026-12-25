@@ -433,6 +433,9 @@ i.ph { display: inline-block; width: 1em; height: 1em; font-size: 1.25em; line-h
 .location-address { display: flex; flex-direction: column; gap: 0; margin-top: var(--s1); font-size: var(--fs-sm); color: var(--ink-2); line-height: 1.6; }
 .location-address .loc-town { font-weight: 500; color: var(--ink); }
 .location-address .loc-town::after { content: none; }
+.location-address .loc-town:only-child::after { content: none; }
+.location-note { margin-top: var(--s1); font-size: var(--fs-sm); line-height: 1.6; color: var(--ink-2); }
+.location-thumb--empty { display: grid; place-items: center; font-size: 2.5rem; color: var(--amber-ink); }
 .location-hours { display: flex; align-items: flex-start; gap: var(--s2); margin-top: 0.125rem; font-size: 0.875rem; line-height: 1.6; color: var(--ink-3); }
 .location-hours i.ph { margin-top: 0.2rem; font-size: 1rem; }
 .location-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s5); margin-top: var(--s3); }

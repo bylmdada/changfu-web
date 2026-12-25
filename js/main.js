@@ -280,12 +280,12 @@ function locationCardHTML(location) {
       ${thumb}
       <div class="location-body">
         <p class="location-type"><i class="ph ${icon}" aria-hidden="true"></i>${location.locationType}</p>
-        <h3 class="location-title">${location.name}</h3>
-        <p class="location-address"><span class="loc-town">${location.township}</span><span class="loc-addr">${location.address}</span></p>
+        <h3 class="location-title">${location.name}</h3>${location.cardNote ? `\n        <p class="location-note">${location.cardNote}</p>` : ""}
+        <p class="location-address"><span class="loc-town">${location.township}</span>${location.address ? `<span class="loc-addr">${location.address}</span>` : ""}</p>
         ${location.serviceHours ? `<p class="location-hours"><i class="ph ph-clock" aria-hidden="true"></i>${location.serviceHours}</p>` : ""}
         <div class="location-actions">
           <a class="loc-action" href="${phoneHref(location.phone)}"><i class="ph ph-phone" aria-hidden="true"></i>${location.phone}</a>
-          <a class="loc-action" href="${mapsHref(location.address)}" target="_blank" rel="noopener"><i class="ph ph-map-trifold" aria-hidden="true"></i>地圖</a>
+          ${location.address ? `<a class="loc-action" href="${mapsHref(location.address)}" target="_blank" rel="noopener"><i class="ph ph-map-trifold" aria-hidden="true"></i>地圖</a>` : ""}
           ${site}
         </div>
       </div>

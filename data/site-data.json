@@ -180,6 +180,27 @@
       "displayOrder": 1
     },
     {
+      "id": "jiaoxi-misi",
+      "slug": "jiaoxi-misi",
+      "name": "蜜思樂智據點",
+      "serviceTypeId": "dementia-center",
+      "locationType": "樂智據點",
+      "township": "礁溪",
+      "address": "",
+      "latitude": null,
+      "longitude": null,
+      "phone": "0937-905941",
+      "contactPerson": "",
+      "serviceHours": "請洽詢",
+      "capacity": null,
+      "serviceContent": "宜蘭縣首家針對年輕型失智症者成立的專門據點。",
+      "cardNote": "宜蘭縣首家針對年輕型失智症者成立的專門據點",
+      "features": [],
+      "images": [],
+      "status": "published",
+      "displayOrder": 1
+    },
+    {
       "id": "dongshan-dementia",
       "slug": "dongshan-dementia",
       "name": "冬瓜山樂智據點",

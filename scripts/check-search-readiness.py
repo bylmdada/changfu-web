@@ -91,4 +91,4 @@ for file in ['llms.txt', 'llms-full.txt']:
     text = (ROOT / file).read_text()
     assert data['organization']['email'] in text
     assert 'contact@changfu.org.tw' not in text and '03-9328822' not in text
-print(f'PASS: {len(pages)} pages, {faq_count} visible schema-matched answers, 7 static locations, local links, {len(urls)} sitemap URLs and 6 agent policies.')
+print(f'PASS: {len(pages)} pages, {faq_count} visible schema-matched answers, {len(data["serviceLocations"])} static locations, local links, {len(urls)} sitemap URLs and 6 agent policies.')
