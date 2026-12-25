@@ -9,18 +9,18 @@
 - 電話：+886 3 958 1020
 - 地址：宜蘭縣冬山鄉八寶路 25 號
 - 電子郵件：info@yilan-ltc.org.tw
-- [聯絡我們](https://www.changfu.me/contact.html)
+- [聯絡我們](https://www.yltcsw.com/contact.html)
 
 ## 網站內容
 
-- [關於長福會](https://www.changfu.me/about.html)：組織宗旨與服務範圍
-- [日間照顧](https://www.changfu.me/services.html#elder-care)：冬山及蘇澳日照服務
-- [失智社區服務據點](https://www.changfu.me/services.html#dementia)：礁溪、冬山、羅東與三星
-- [輔具資源服務](https://www.changfu.me/services.html#assistive)：諮詢、評估、借用及維修
-- [常見問題](https://www.changfu.me/#faq)：服務與聯絡方式
-- [最新消息](https://www.changfu.me/news.html)：公告與活動
-- [課程訓練](https://www.changfu.me/courses.html)：最新招生與報名資訊
-- [招募徵才](https://www.changfu.me/jobs.html)：最新職缺與應徵方式
+- [關於長福會](https://www.yltcsw.com/about.html)：組織宗旨與服務範圍
+- [日間照顧](https://www.yltcsw.com/services.html#elder-care)：冬山及蘇澳日照服務
+- [失智社區服務據點](https://www.yltcsw.com/services.html#dementia)：礁溪、冬山、羅東與三星
+- [輔具資源服務](https://www.yltcsw.com/services.html#assistive)：諮詢、評估、借用及維修
+- [常見問題](https://www.yltcsw.com/#faq)：服務與聯絡方式
+- [最新消息](https://www.yltcsw.com/news.html)：公告與活動
+- [課程訓練](https://www.yltcsw.com/courses.html)：最新招生與報名資訊
+- [招募徵才](https://www.yltcsw.com/jobs.html)：最新職缺與應徵方式
 
 ## 服務據點
 
@@ -31,7 +31,7 @@
 - 地址：台灣宜蘭縣冬山鄉八寶路 25 號
 - 電話：+886 3 958 1020
 - 服務時間：週一至週五 08:00-17:00
-- 來源：[長福會服務據點](https://www.changfu.me/contact.html#locationsGrid)
+- 來源：[長福會服務據點](https://www.yltcsw.com/contact.html#locationsGrid)
 
 ### 蘇西社區長照機構
 
@@ -40,7 +40,7 @@
 - 地址：宜蘭縣蘇澳鎮志成路 62 號 2F
 - 電話：+886 3 958 1020
 - 服務時間：週一至週五 08:00-17:00
-- 來源：[長福會服務據點](https://www.changfu.me/contact.html#locationsGrid)
+- 來源：[長福會服務據點](https://www.yltcsw.com/contact.html#locationsGrid)
 
 ### 礁溪樂智據點
 
@@ -49,7 +49,7 @@
 - 地址：宜蘭縣礁溪鄉礁溪路三段 19 號
 - 電話：0958-595903
 - 服務時間：請洽詢
-- 來源：[長福會服務據點](https://www.changfu.me/contact.html#locationsGrid)
+- 來源：[長福會服務據點](https://www.yltcsw.com/contact.html#locationsGrid)
 
 ### 冬山樂智據點
 
@@ -58,7 +58,7 @@
 - 地址：宜蘭縣冬山鄉照安路 56 號
 - 電話：0958-595903
 - 服務時間：請洽詢
-- 來源：[長福會服務據點](https://www.changfu.me/contact.html#locationsGrid)
+- 來源：[長福會服務據點](https://www.yltcsw.com/contact.html#locationsGrid)
 
 ### 羅東樂智據點
 
@@ -67,7 +67,7 @@
 - 地址：宜蘭縣羅東鎮光榮路 83 號
 - 電話：03-9550044
 - 服務時間：請洽詢
-- 來源：[長福會服務據點](https://www.changfu.me/contact.html#locationsGrid)
+- 來源：[長福會服務據點](https://www.yltcsw.com/contact.html#locationsGrid)
 
 ### 三星樂智據點
 
@@ -76,7 +76,7 @@
 - 地址：宜蘭縣三星鄉三星路一段 548 號
 - 電話：0958-595903
 - 服務時間：請洽詢
-- 來源：[長福會服務據點](https://www.changfu.me/contact.html#locationsGrid)
+- 來源：[長福會服務據點](https://www.yltcsw.com/contact.html#locationsGrid)
 
 ### 宜蘭縣溪北輔具資源中心
 
@@ -93,58 +93,58 @@
 
 社團法人宜蘭縣長期照護及社會福祉推廣協會（長福會）提供三大核心服務：(1) 長者日間照顧服務，於冬山、蘇澳等地設有日照中心；(2) 失智社區服務據點（樂智據點），於礁溪、冬山、羅東、三星設有據點；(3) 宜蘭縣溪北輔具資源中心，提供輔具諮詢、評估、借用、維修等一站式服務。服務專線：03-958-1020。
 
-來源：[長福會服務說明](https://www.changfu.me/services.html)；[原文問答](https://www.changfu.me/#faq-1)
+來源：[長福會服務說明](https://www.yltcsw.com/services.html)；[原文問答](https://www.yltcsw.com/#faq-1)
 
 ### 如何洽詢長福會的日間照顧服務？
 
 請撥打長福會服務專線 03-958-1020，說明長者的照顧需求與所在地，洽詢冬山八寶或蘇澳蘇西日照據點。實際收案、服務安排及費用請向據點確認。
 
-來源：[長福會服務說明](https://www.changfu.me/services.html)；[原文問答](https://www.changfu.me/#faq-2)
+來源：[長福會服務說明](https://www.yltcsw.com/services.html)；[原文問答](https://www.yltcsw.com/#faq-2)
 
 ### 宜蘭哪裡有失智症照護據點？
 
 長福會於宜蘭縣礁溪、冬山、羅東及三星設有失智社區服務據點（樂智據點），提供認知功能促進活動、預防及延緩失能課程、共餐與社會參與活動、照顧者支持團體及照顧者訓練課程，服務對象為輕度失智長者及其家庭照顧者。
 
-來源：[長福會服務說明](https://www.changfu.me/services.html)；[原文問答](https://www.changfu.me/#faq-3)
+來源：[長福會服務說明](https://www.yltcsw.com/services.html)；[原文問答](https://www.yltcsw.com/#faq-3)
 
 ### 如何申請宜蘭縣輔具借用服務？
 
 宜蘭縣溪北輔具資源中心提供輔具諮詢、評估、借用、維修及適配等服務。中心位於宜蘭縣宜蘭市聖後街141號，電話 03-9320920；服務時間為週一至週五 08:00-12:00、13:00-17:00，週三夜間 17:30-19:30 採預約制。辦理方式與最新公告請見中心官網。
 
-來源：[宜蘭縣溪北輔具資源中心](https://yilanatrc.com.tw/)；[原文問答](https://www.changfu.me/#faq-4)
+來源：[宜蘭縣溪北輔具資源中心](https://yilanatrc.com.tw/)；[原文問答](https://www.yltcsw.com/#faq-4)
 
 ### 長福會的聯絡方式和地址是什麼？
 
-社團法人宜蘭縣長期照護及社會福祉推廣協會（長福會）地址為宜蘭縣冬山鄉八寶路25號，電話03-958-1020，服務時間為週一至週五08:00-17:00。也可透過官網 www.changfu.me 的線上諮詢表單聯繫我們。
+社團法人宜蘭縣長期照護及社會福祉推廣協會（長福會）地址為宜蘭縣冬山鄉八寶路25號，電話03-958-1020，服務時間為週一至週五08:00-17:00。也可透過官網 www.yltcsw.com 的線上諮詢表單聯繫我們。
 
-來源：[長福會聯絡資訊](https://www.changfu.me/contact.html)；[原文問答](https://www.changfu.me/#faq-5)
+來源：[長福會聯絡資訊](https://www.yltcsw.com/contact.html)；[原文問答](https://www.yltcsw.com/#faq-5)
 
 ### 宜蘭日間照顧中心提供哪些服務？
 
 長福會附設的日間照顧中心提供日間照顧服務、生活照顧、健康促進活動、休閒與社會參與、餐食供應、沐浴服務及交通接送等完善支援，讓長者在熟悉的社區環境中獲得專業照顧。服務據點包括冬山及蘇澳。
 
-來源：[長福會服務說明](https://www.changfu.me/services.html)；[原文問答](https://www.changfu.me/services.html#faq-1)
+來源：[長福會服務說明](https://www.yltcsw.com/services.html)；[原文問答](https://www.yltcsw.com/services.html#faq-1)
 
 ### 失智樂智據點的服務內容有哪些？
 
 樂智據點提供認知功能促進活動、預防及延緩失能課程、共餐與社會參與活動、照顧者支持團體及照顧者訓練課程。服務對象為輕度失智長者及其家庭照顧者，據點分布於宜蘭縣礁溪、冬山、羅東及三星。
 
-來源：[長福會服務說明](https://www.changfu.me/services.html)；[原文問答](https://www.changfu.me/services.html#faq-2)
+來源：[長福會服務說明](https://www.yltcsw.com/services.html)；[原文問答](https://www.yltcsw.com/services.html#faq-2)
 
 ### 宜蘭溪北輔具資源中心有哪些服務項目？
 
 宜蘭縣溪北輔具資源中心提供輔具諮詢、評估、借用、維修及適配等服務。中心位於宜蘭縣宜蘭市聖後街141號，電話 03-9320920；服務時間為週一至週五 08:00-12:00、13:00-17:00，週三夜間 17:30-19:30 採預約制。辦理方式與最新公告請見中心官網。
 
-來源：[宜蘭縣溪北輔具資源中心](https://yilanatrc.com.tw/)；[原文問答](https://www.changfu.me/services.html#faq-3)
+來源：[宜蘭縣溪北輔具資源中心](https://yilanatrc.com.tw/)；[原文問答](https://www.yltcsw.com/services.html#faq-3)
 
 ### 長福會是什麼組織？
 
 社團法人宜蘭縣長期照護及社會福祉推廣協會（簡稱長福會）是非營利社團法人，以確保長期照顧機構之服務品質、保障照顧工作人員權益為核心使命，致力於健全健康照護與長照服務資源整合，服務範圍涵蓋宜蘭縣全區。
 
-來源：[長福會協會簡介](https://www.changfu.me/about.html)；[原文問答](https://www.changfu.me/about.html#faq-1)
+來源：[長福會協會簡介](https://www.yltcsw.com/about.html)；[原文問答](https://www.yltcsw.com/about.html#faq-1)
 
 ### 長福會的服務範圍涵蓋宜蘭哪些地區？
 
 長福會服務範圍涵蓋宜蘭縣全區，重點服務鄉鎮包括冬山、蘇澳、礁溪、羅東、三星及宜蘭市，提供長者日間照顧服務、失智社區服務據點營運、輔具資源中心服務、照顧者訓練與支持、長照專業人員培訓等服務。
 
-來源：[長福會服務說明](https://www.changfu.me/services.html)；[原文問答](https://www.changfu.me/about.html#faq-2)
+來源：[長福會服務說明](https://www.yltcsw.com/services.html)；[原文問答](https://www.yltcsw.com/about.html#faq-2)

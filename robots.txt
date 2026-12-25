@@ -4,8 +4,8 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.changfu.me/sitemap.xml
+Sitemap: https://www.yltcsw.com/sitemap.xml
 
 # Supplemental context (not an indexing or citation guarantee):
-# https://www.changfu.me/llms.txt
-# https://www.changfu.me/llms-full.txt
+# https://www.yltcsw.com/llms.txt
+# https://www.yltcsw.com/llms-full.txt

@@ -53,7 +53,7 @@ faq_count = 0
 for name, page in pages.items():
     assert page.h1 == 1, (name, 'H1 count')
     assert len(page.ids) == len(set(page.ids)), (name, 'duplicate IDs')
-    assert page.canonical == 'https://www.changfu.me/' + ('' if name == 'index.html' else name)
+    assert page.canonical == 'https://www.yltcsw.com/' + ('' if name == 'index.html' else name)
     for schema in page.schemas:
         if schema.get('@type') == 'FAQPage':
             text = ''.join(page.text)
@@ -63,7 +63,7 @@ for name, page in pages.items():
                 faq_count += 1
     for href in page.links:
         url = urlsplit(href)
-        if url.netloc and url.netloc != 'www.changfu.me' or url.scheme not in ('', 'https', 'http'):
+        if url.netloc and url.netloc != 'www.yltcsw.com' or url.scheme not in ('', 'https', 'http'):
             continue
         target = unquote(url.path).lstrip('/')
         target = ('index.html' if target in ('/', './') else target) or name

@@ -6,7 +6,7 @@ const vm = require('node:vm');
 process.chdir(path.join(__dirname, '..'));
 const check = process.argv.includes('--check');
 const data = JSON.parse(fs.readFileSync('data/site-data.json', 'utf8'));
-const base = 'https://www.changfu.me/';
+const base = 'https://www.yltcsw.com/';
 const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // 電話與時段不要在連字號處斷行（只加 span，文字內容不變）
 const keepTogether = text => text.replace(/\d{2}:\d{2}-\d{2}:\d{2}|\d{2,4}-\d{3,}(?:-\d{3,4})?/g, m => `<span class="nowrap">${m}</span>`);
